@@ -105,7 +105,7 @@ public class OpenGLImageCache extends ImageCache {
             }
             this.renderer.add(image);
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@INIT, e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@INIT, e);
         }
     }
 

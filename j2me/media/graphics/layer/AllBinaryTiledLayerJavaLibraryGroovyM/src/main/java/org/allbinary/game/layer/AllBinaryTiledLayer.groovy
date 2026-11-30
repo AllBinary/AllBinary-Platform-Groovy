@@ -55,7 +55,7 @@ public class AllBinaryTiledLayer extends Layer implements NamedInterface, Painta
         stringBuffer.appendint(this.getRows());
         stringBuffer.append(' columns: ');
         stringBuffer.appendint(this.getColumns());
-        this.logUtil.putF(stringBuffer.toString(), this, 'setCells');
+        this.@logUtil.putF(stringBuffer.toString(), this, 'setCells');
         final int rows = this.getRows();
         final int columns = this.getColumns();
         for (int col = 0; col < columns; col++) {
@@ -94,15 +94,15 @@ public class AllBinaryTiledLayer extends Layer implements NamedInterface, Painta
     }
 
     public int getX2() {
-        return this.x + this.getWidth();
+        return this.@x + this.getWidth();
     }
 
     public int getY2() {
-        return this.y + this.getHeight();
+        return this.@y + this.getHeight();
     }
 
     public int getZ2() {
-        return ((int) (this.z + this.getDepth()));
+        return ((int) (this.@z + this.getDepth()));
     }
 
     public int getCellWidth() {

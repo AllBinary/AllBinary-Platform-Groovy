@@ -33,10 +33,10 @@ public class OpenGLESGL11ExtImage extends OpenGLESImage {
     /*     public OpenGLESGL11ExtImage(GL10 gl, Image image, boolean matchColor)     {         super(gl, image, matchColor);          this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent);          this.rectangle = new int[]         { 0, this.getHeight(), this.getWidth(), -this.getHeight() };                  this.update(gl);     }     */
     public void onDisplayChangeEvent(final DisplayChangeEvent displayChangeEvent) {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, 'onResize');
+            this.logUtil.putF(this.@commonStrings.@START, this, 'onResize');
             this.a = DisplayInfoSingleton.getInstance().getLastHeight() - this.getHeight();
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'onResize', e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, 'onResize', e);
         }
     }
 
@@ -46,7 +46,7 @@ public class OpenGLESGL11ExtImage extends OpenGLESImage {
         final GL11 gl11 = ((GL11) gl);
         if (super.initTexture(gl11)) {
             //}
-            this.textureFactory.load(gl11, GL10.GL_TEXTURE_2D, 0, this, 0, true);
+            this.@textureFactory.load(gl11, GL10.GL_TEXTURE_2D, 0, this, 0, true);
             gl11.glTexParameteriv(GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, this.rectangle, 0);
             gl11.glDisable(GL10.GL_TEXTURE_2D);
             OpenGLLogUtil.getInstance().logError(gl11, this);
@@ -56,7 +56,7 @@ public class OpenGLESGL11ExtImage extends OpenGLESImage {
     @Override
     public void draw(final GL10 gl, final int x, final int y, final int z) {
         gl.glEnable(GL10.GL_TEXTURE_2D);
-        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.@textureID);
+        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.@openGLESImageProperties.@textureID);
         //glDrawTexiOES
         final GL11Ext gl11Ext = ((GL11Ext) gl);
         gl11Ext.glDrawTexfOES(((float) x), ((float) (this.a - y)), ((float) z), ((float) this.getWidth()), ((float) this.getHeight()));

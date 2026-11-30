@@ -33,7 +33,7 @@ public class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellT
     //    }
     public BasicTopViewGeographicMapCellTypeFactory(final ABHashtable<Object, Object> tileTypeToTileIdsMap, final int maxTileId) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(commonStrings.@START, this, commonStrings.@CONSTRUCTOR);
+        this.@logUtil.putF(commonStrings.@START, this, commonStrings.@CONSTRUCTOR);
         this.maxTileId = maxTileId;
         final BasicTopViewGeographicMapStrings basicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings.getInstance();
         //new GeographicMapCellType(0);
@@ -41,7 +41,7 @@ public class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellT
         final GeographicMapCellType[] geographicMapCellTypeArray = geographicMapCellTypeFactory.getGeographicMapCellTypeArray();
         int type = 0;
         if (geographicMapCellTypeArray[type] == null) {
-            new RaceTrackGeographicMapCellType(CommonStrings.getInstance().@UNKNOWN, type, 999, 0);
+            final Object jUnusedN68759 = new RaceTrackGeographicMapCellType(CommonStrings.getInstance().@UNKNOWN, type, 999, 0);
         } else {
         }
         BasicTopViewGeographicMapCellType BLOCK_CELL_TYPE = BasicTopViewGeographicMapCellType.createType(basicTopViewGeographicMapStrings.@DEFAULT, 1, 1);
@@ -95,12 +95,12 @@ public class BasicTopViewGeographicMapCellTypeFactory extends GeographicMapCellT
         this.OTHER_CELL_TYPE = OTHER_CELL_TYPE;
         type = this.maxTileId - 1;
         if (geographicMapCellTypeArray[type] == null) {
-            new RaceTrackGeographicMapCellType(commonStrings.@START, type, 1, 0);
+            final Object jUnusedN70686 = new RaceTrackGeographicMapCellType(commonStrings.@START, type, 1, 0);
         } else {
         }
         type = this.maxTileId - 2;
         if (geographicMapCellTypeArray[type] == null) {
-            new RaceTrackGeographicMapCellType(commonStrings.@START, type, 1, 0);
+            final Object jUnusedN70816 = new RaceTrackGeographicMapCellType(commonStrings.@START, type, 1, 0);
         } else {
         }
     }

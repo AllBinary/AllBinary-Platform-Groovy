@@ -35,11 +35,11 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener {
             audioInputStream = AudioSystem.getAudioInputStream(inputStream);
             clip = this.create(audioInputStream);
             if (clip == null) {
-                this.logUtil.put('Clip was null', this, this.commonStrings.@CONSTRUCTOR, new Exception());
+                this.logUtil.put('Clip was null', this, this.@commonStrings.@CONSTRUCTOR, new Exception());
                 throw new RuntimeException();
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@CONSTRUCTOR, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@CONSTRUCTOR, e);
         }
         this.audioInputStream = audioInputStream;
         this.clip = clip;
@@ -161,9 +161,9 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener {
         //this.logUtil.putF("LineEvent: " + event.getType(), this, "update");
         if (event.getType().equals(LineEvent.Type.STOP)) {
             //this.close();
-            final int size = this.listenersList.size();
+            final int size = this.@listenersList.size();
             for (int index = 0; index < size; index++) {
-                PlayerListener listener = ((PlayerListener) this.listenersList.get(size));
+                PlayerListener listener = ((PlayerListener) this.@listenersList.get(size));
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null);
             }
         }

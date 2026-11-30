@@ -43,7 +43,7 @@ public class GameInputMotionEventProcessorAPI1 extends BaseGameInputMotionEventP
                 this.motionRecognizer.processDraggedMotionEvent(x, y, motionEvent.getDeviceId(), 0);
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@PROCESS, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@PROCESS, e);
         }
     }
 

@@ -29,8 +29,8 @@ public class CompositeRTSFormInput extends RTSFormInput {
         this.itemIndex = itemIndex;
         this.isPrimaryWaypointCreator = isPrimaryWaypointCreator;
         this.rtsFormInputArray = new RTSFormInput[2];
-        this.rtsFormInputArray[0] = new WaypointRTSFormInput(this.groupInterfaceArray, isPrimaryWaypointCreator);
-        this.rtsFormInputArray[1] = new UnitRTSFormInput(this.groupInterfaceArray);
+        this.rtsFormInputArray[0] = new WaypointRTSFormInput(this.@groupInterfaceArray, isPrimaryWaypointCreator);
+        this.rtsFormInputArray[1] = new UnitRTSFormInput(this.@groupInterfaceArray);
     }
 
     @Override
@@ -61,7 +61,7 @@ public class CompositeRTSFormInput extends RTSFormInput {
     @Override
     public void processGameSpecific(final CollidableDestroyableDamageableLayer associatedRtsLayer, RTSPlayerLayerInterface rtsPlayerLayerInterface, AllBinaryLayerManager layerManager, ABCustomItem item, int index) throws Exception {
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(CommonLabels.getInstance().@INDEX_LABEL + index + ' > ' + this.itemIndex[0], this, commonStrings.@PROCESS);
+        this.@logUtil.putF(CommonLabels.getInstance().@INDEX_LABEL + index + ' > ' + this.itemIndex[0], this, commonStrings.@PROCESS);
         if (this.isStickyItemSelected() && associatedRtsLayer === CollidableDestroyableDamageableLayer.getNullInstance()) {
             //Make sure your not drag and dropping units yet
             if (this.getSelectedStickyItemIndex() <= this.itemIndex[0]) {

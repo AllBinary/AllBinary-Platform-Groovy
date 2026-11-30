@@ -40,7 +40,7 @@ public class BasicTopViewGeographicMapCellType {
             typeAsInteger = (((Integer) types.get(index)));
             type = typeAsInteger.intValue();
             if (GeographicMapCellTypeFactory.getInstance().getGeographicMapCellTypeArray()[type] == null) {
-                new RaceTrackGeographicMapCellType(name, type, cost, 0);
+                final Object jUnusedN68479 = new RaceTrackGeographicMapCellType(name, type, cost, 0);
             } else {
             }
             typeArray[index] = type;

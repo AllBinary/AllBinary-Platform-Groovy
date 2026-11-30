@@ -20,7 +20,7 @@ public class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
 
     //protected
     public GeologicalResourceInfoHudPaintable() {
-        this.keyvalueDrawString = new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX);
+        this.keyvalueDrawString = new KeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.@textX);
     }
 
     @Override
@@ -33,7 +33,7 @@ public class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
     @Override
     public void updateSelectionInfo() {
         super.updateSelectionInfo();
-        final RTSLayer rtsLayer = ((RTSLayer) this.rtsLayerP);
+        final RTSLayer rtsLayer = ((RTSLayer) this.@rtsLayerP);
         final BasicArrayList list = rtsLayer.@geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
         int total = 0;
         for (int index = list.size(); --index >= 0; ) {
@@ -46,7 +46,7 @@ public class GeologicalResourceInfoHudPaintable extends WaypointInfoHudPaintable
     @Override
     public void paint(Graphics graphics) {
         super.paint(graphics);
-        this.keyvalueDrawString.paint(graphics, (this.y + this.fontHeight));
+        this.keyvalueDrawString.paint(graphics, (this.@y + this.fontHeight));
     }
 
 }

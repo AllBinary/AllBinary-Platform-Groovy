@@ -13,7 +13,7 @@ public class ScrollMapUpGameInputProcessor extends ScrollMapGameInputProcessor {
 
     @Override
     public void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) throws Exception {
-        this.scrollMapPlayerGameInput.up();
+        this.@scrollMapPlayerGameInput.up();
     }
 
 }

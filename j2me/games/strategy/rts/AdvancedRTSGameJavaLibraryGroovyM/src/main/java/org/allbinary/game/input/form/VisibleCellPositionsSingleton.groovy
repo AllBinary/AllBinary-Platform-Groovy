@@ -74,14 +74,14 @@ public class VisibleCellPositionsSingleton implements BuildingEventListenerInter
     public void addStationaryCellPositions(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
             CellPosition cellPosition = ((CellPosition) list.get(index));
-            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]++;
+            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] = ((short) (this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] + 1));
         }
     }
 
     public void removeStationaryCellPositions(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
             CellPosition cellPosition = ((CellPosition) list.get(index));
-            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]--;
+            this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] = ((short) (this.stationaryVisibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] - 1));
         }
     }
 
@@ -114,7 +114,7 @@ public class VisibleCellPositionsSingleton implements BuildingEventListenerInter
     public void addCellPositions(BasicArrayList list) {
         for (int index = list.size() - 1; index >= 0; index--) {
             CellPosition cellPosition = ((CellPosition) list.get(index));
-            this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()]++;
+            this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] = ((short) (this.visibleCellPositions[cellPosition.getRow()][cellPosition.getColumn()] + 1));
         }
     }
 

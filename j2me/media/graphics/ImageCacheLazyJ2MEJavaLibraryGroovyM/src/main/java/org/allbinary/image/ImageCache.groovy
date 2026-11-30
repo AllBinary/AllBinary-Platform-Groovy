@@ -327,23 +327,23 @@ public class ImageCache extends ImageCacheBase {
         int foundIndex = this.getIndexWH(width, height);
         Image image = this.getFromAvailable(foundIndex, width, height);
         if (image === NullImage.NULL_IMAGE) {
-            this.volume += width * height;
-            if (this.volume > 32000) {
+            this.@volume += width * height;
+            if (this.@volume > 32000) {
                 //this.logUtil.putF(new StringMaker().append("Image for: ").append(caller).toString(), this, this.commonStrings.GET);
                 this.tsUtil.gc();
                 //System.gc();
-                this.volume = 0;
+                this.@volume = 0;
             }
             image = this.createImage(caller, width, height);
             //this.logUtil.putF(new StringMaker().append("Image: ").append(image.getName()).toString(), this, this.commonStrings.GET);
-            if (this.nextIndex > this.widths.length - 1) {
+            if (this.@nextIndex > this.@widths.length - 1) {
                 if (foundIndex == -1) {
-                    foundIndex = this.nextIndex;
-                    this.widths[this.nextIndex] = width;
-                    this.heights[this.nextIndex] = height;
-                    this.nextIndex++;
+                    foundIndex = this.@nextIndex;
+                    this.@widths[this.@nextIndex] = width;
+                    this.@heights[this.@nextIndex] = height;
+                    this.@nextIndex++;
                 }
-                this.listOfList[foundIndex].add(image);
+                this.@listOfList[foundIndex].add(image);
             }
         }
         return image;
@@ -360,16 +360,16 @@ public class ImageCache extends ImageCacheBase {
                 //this.logUtil.putF(Memory.getInfo(), this, this.commonStrings.GET);
                 image = this.createImageFromInputStream(key, inputStream);
             } catch (Exception e) {
-                this.logUtil.put('Exception: Trying Again After GC', this, this.commonStrings.@GET, e);
-                this.logUtil.putF(new StringMaker().append('InputStream: ').append(StringUtil.getInstance().toString(inputStream)).toString(), this, this.commonStrings.@GET);
+                this.@logUtil.put('Exception: Trying Again After GC', this, this.commonStrings.@GET, e);
+                this.@logUtil.putF(new StringMaker().append('InputStream: ').append(StringUtil.getInstance().toString(inputStream)).toString(), this, this.commonStrings.@GET);
                 this.tsUtil.gc();
                 this.tsUtil.gc();
-                this.logUtil.putF(Memory.getInfo(), this, this.commonStrings.@GET);
+                this.@logUtil.putF(Memory.getInfo(), this, this.commonStrings.@GET);
                 Thread.sleep(100);
                 image = this.createImageFromInputStream(key, inputStream);
             }
             //            }
-            this.hashtable.put(key, image);
+            this.@hashtable.put(key, image);
         }
         //        this.logUtil.putF(key + " = " + image.toString(), this, this.commonStrings.CONSTRUCTOR);
         return image;
@@ -384,7 +384,7 @@ public class ImageCache extends ImageCacheBase {
                 return index;
             }
         }
-        this.logUtil.putF(new StringMaker().append('unable to find key: ').append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.@RUN);
+        this.@logUtil.putF(new StringMaker().append('unable to find key: ').append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.@RUN);
         throw new RuntimeException();
     }
 

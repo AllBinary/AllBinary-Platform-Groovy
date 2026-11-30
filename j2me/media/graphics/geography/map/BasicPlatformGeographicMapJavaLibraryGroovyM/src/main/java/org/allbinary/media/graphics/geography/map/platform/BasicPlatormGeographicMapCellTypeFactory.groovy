@@ -25,10 +25,10 @@ public class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
 
     public BasicPlatormGeographicMapCellTypeFactory(final ABHashtable<Object, Object> tileTypeToTileIdsMap, final int maxTileId) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(commonStrings.@START, this, commonStrings.@INIT);
+        this.@logUtil.putF(commonStrings.@START, this, commonStrings.@INIT);
         this.maxTileId = maxTileId;
         //GeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE = 
-        new GeographicMapCellType(0, 0);
+        final Object jUnusedN68112 = new GeographicMapCellType(0, 0);
         //new GeographicMapCellType(1);
         BasicPlatormGeographicMapCellType BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType.createType(1);
         BasicPlatormGeographicMapCellType JUMP_THRU_CELL_TYPE = BLOCK_CELL_TYPE;
@@ -43,7 +43,7 @@ public class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
         BasicPlatormGeographicMapCellType basicPlatormGeographicMapCellType;
         while (this.enumerationUtil.hasMoreElements(enumeration)) {
             key = ((String) this.enumerationUtil.nextElement(enumeration));
-            this.logUtil.putF(key, this, commonStrings.@INIT);
+            this.@logUtil.putF(key, this, commonStrings.@INIT);
             idsWithTypeList = ((BasicArrayList) tileTypeToTileIdsMap.get(key));
             basicPlatormGeographicMapCellType = new BasicPlatormGeographicMapCellType(idsWithTypeList);
             if (key.equals(PLATFORM)) {
@@ -59,8 +59,8 @@ public class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
         this.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE;
         this.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE;
         this.LADDER_CELL_TYPE = LADDER_CELL_TYPE;
-        new GeographicMapCellType(this.maxTileId - 1, 0);
-        new GeographicMapCellType(this.maxTileId - 2, 0);
+        final Object jUnusedN69038 = new GeographicMapCellType(this.maxTileId - 1, 0);
+        final Object jUnusedN69081 = new GeographicMapCellType(this.maxTileId - 2, 0);
     }
 
     @Override

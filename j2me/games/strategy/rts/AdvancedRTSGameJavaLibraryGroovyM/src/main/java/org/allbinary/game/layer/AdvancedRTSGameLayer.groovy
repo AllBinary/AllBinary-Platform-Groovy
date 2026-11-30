@@ -81,7 +81,7 @@ public class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
     @Override
     public void updateWaypointBehavior(final BasicGeographicMap geographicMapInterface) throws Exception {
         super.updateWaypointBehavior(geographicMapInterface);
-        this.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP);
+        this.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(this.@allBinaryGameLayerManagerP);
     }
 
     protected void initVisibility(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
@@ -133,17 +133,17 @@ public class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
     @Override
     public WaypointLogHelper getWaypointLogHelper() {
-        return this.waypointLogHelperP;
+        return this.@waypointLogHelperP;
     }
 
     @Override
     public Waypoint2LogHelper getWaypoint2LogHelper() {
-        return this.waypoint2LogHelperP;
+        return this.@waypoint2LogHelperP;
     }
 
     @Override
     public WaypointRunnableLogHelper getWaypointRunnableLogHelper() {
-        return this.waypointRunnableLogHelperP;
+        return this.@waypointRunnableLogHelperP;
     }
 
     @Override
@@ -174,17 +174,17 @@ public class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
         final int angle = FrameUtil.getInstance().adjustAngleToFrameAngle(angleInfo.getAngle() + 90);
         final GameKeyEventFactory gameKeyEventFactory = GameKeyEventFactory.getInstance();
         if (buildingDirection === DirectionFactory.getInstance().@UP) {
-            this.rtsLayer2LogHelper.buildingAbove(this);
+            this.@rtsLayer2LogHelper.buildingAbove(this);
             //if(Math.abs(angle - Angle.RIGHT.getValue()) > Math.abs(angle - Angle.LEFT.getValue()))
             if (angle > 180 && angle < 360) {
-                this.rtsLayer2LogHelper.buildingChaseLeft(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseLeft(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT));
                 //if(angle < 225)
                 if (angle <= 190) {
                     return true;
                 }
             } else {
-                this.rtsLayer2LogHelper.buildingChaseRight(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseRight(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT));
                 //if(angle > 135)
                 if (angle >= 170) {
@@ -192,48 +192,48 @@ public class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
                 }
             }
         } else if (buildingDirection === DirectionFactory.getInstance().@DOWN) {
-            this.rtsLayer2LogHelper.buildingDown(this);
+            this.@rtsLayer2LogHelper.buildingDown(this);
             //Probably going left
             if (angle > 180 && angle < 360) {
-                this.rtsLayer2LogHelper.buildingChaseLeft(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseLeft(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT));
                 if (angle > 315) {
                     return true;
                 }
             } else {
-                this.rtsLayer2LogHelper.buildingChaseRight(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseRight(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT));
                 if (angle < 45) {
                     return true;
                 }
             }
         } else if (buildingDirection === DirectionFactory.getInstance().@LEFT) {
-            this.rtsLayer2LogHelper.buildingLeft();
+            this.@rtsLayer2LogHelper.buildingLeft();
             //Probably going down
             if (angle > 90 && angle < 270) {
-                this.rtsLayer2LogHelper.buildingChaseDown(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseDown(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT));
                 if (angle < 135) {
                     return true;
                 }
             } else {
-                this.rtsLayer2LogHelper.buildingChaseUp(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseUp(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT));
                 if (angle > 45) {
                     return true;
                 }
             }
         } else if (buildingDirection === DirectionFactory.getInstance().@RIGHT) {
-            this.rtsLayer2LogHelper.buildingRight();
+            this.@rtsLayer2LogHelper.buildingRight();
             //Probably going down
             if (angle > 90 && angle < 270) {
-                this.rtsLayer2LogHelper.buildingChaseDown(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseDown(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.RIGHT));
                 if (angle > 225) {
                     return true;
                 }
             } else {
-                this.rtsLayer2LogHelper.buildingChaseUp(this, angle);
+                this.@rtsLayer2LogHelper.buildingChaseUp(this, angle);
                 this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.LEFT));
                 if (angle < 315 && angle > 180) {
                     return true;
@@ -247,24 +247,24 @@ public class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
 
     @Override
     public BasicArrayList getSurroundingGeographicMapCellPositionList() throws Exception {
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-        this.geographicMapCellPositionAreaBase.update(geographicMapInterface);
-        return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
+        this.@geographicMapCellPositionAreaBase.update(geographicMapInterface);
+        return this.@geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
     }
 
     @Override
     protected void setSelected(boolean selected) {
         super.setSelected(selected);
-        if (this.debug) {
+        if (this.@debug) {
             if (selected) {
-                this.waypointLogHelperP = WaypointSelectedLogHelper.getInstance();
-                this.waypoint2LogHelperP = Waypoint2SelectedLogHelper.getInstance();
-                this.waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper.getInstance();
+                this.@waypointLogHelperP = WaypointSelectedLogHelper.getInstance();
+                this.@waypoint2LogHelperP = Waypoint2SelectedLogHelper.getInstance();
+                this.@waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper.getInstance();
             } else {
-                this.waypointLogHelperP = WaypointLogHelper.getInstance();
-                this.waypoint2LogHelperP = Waypoint2LogHelper.getInstance();
-                this.waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance();
+                this.@waypointLogHelperP = WaypointLogHelper.getInstance();
+                this.@waypoint2LogHelperP = Waypoint2LogHelper.getInstance();
+                this.@waypointRunnableLogHelperP = WaypointRunnableLogHelper.getInstance();
             }
         }
     }
@@ -279,7 +279,7 @@ public class AdvancedRTSGameLayer extends RTSLayer implements DestroyedEventList
                 waypoint.reset();
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'onDestroyed', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'onDestroyed', e);
         }
     }
 

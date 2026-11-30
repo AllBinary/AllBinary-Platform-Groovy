@@ -119,7 +119,7 @@ public class Waypoint extends WaypointBase implements BuildingEventListenerInter
                 throw new Exception('Start should not be End: ' + this.endList.size());
             }
         }
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
         final RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) geographicMapInterface);
         final GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory();

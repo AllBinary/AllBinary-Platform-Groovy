@@ -57,7 +57,7 @@ public class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
     }
 
     protected void init() throws Exception {
-        this.allBinaryTiledLayer.setPosition(this.x, this.y, this.z);
+        this.allBinaryTiledLayer.setPosition(this.@x, this.@y, this.@z);
     }
 
     @Override
@@ -118,7 +118,7 @@ public class MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPos
             graphics.setColor(basicColor.intValue());
             //localY = point.getYP();
             this.animationInterface.setBasicColorP(basicColor);
-            this.animationInterface.paintXY(graphics, point.getX() + this.x, point.getY() + this.y);
+            this.animationInterface.paintXY(graphics, point.getX() + this.@x, point.getY() + this.@y);
         }
     }
 

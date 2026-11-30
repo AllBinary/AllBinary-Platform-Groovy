@@ -13,7 +13,7 @@ public class RTSPlayerRightGameInputProcessor extends RTSPlayerGameInputProcesso
 
     @Override
     public void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) throws Exception {
-        this.rtsPlayerGameInput.right();
+        this.@rtsPlayerGameInput.right();
     }
 
 }

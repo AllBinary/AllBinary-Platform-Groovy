@@ -21,16 +21,16 @@ public class ImageMiniMapLayer extends MiniMapLayer {
 
     @Override
     protected void init() throws Exception {
-        int aWidth = this.allBinaryTiledLayer.getWidth();
-        int aHeight = this.allBinaryTiledLayer.getHeight();
-        this.image = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight);
+        int aWidth = this.@allBinaryTiledLayer.getWidth();
+        int aHeight = this.@allBinaryTiledLayer.getHeight();
+        this.image = PaintableToImageUtil.getImage(this.@allBinaryTiledLayer, aWidth, aHeight);
     }
 
     private int anchor = Anchor.TOP_LEFT;
 
     @Override
     public void paint(Graphics graphics) {
-        graphics.drawImage(this.image, this.x, this.y, this.anchor);
+        graphics.drawImage(this.image, this.@x, this.@y, this.anchor);
         this.paintDots(graphics);
     }
 

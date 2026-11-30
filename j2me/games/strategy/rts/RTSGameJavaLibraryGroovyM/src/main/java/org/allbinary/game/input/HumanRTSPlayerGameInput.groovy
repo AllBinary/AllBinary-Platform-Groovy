@@ -152,7 +152,7 @@ public class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
         stringBuffer.appendint(rectX2);
         stringBuffer.append(this.SPACE);
         stringBuffer.appendint(rectY2);
-        this.logUtil.putF(stringBuffer.toString(), this, this.METHOD);
+        this.@logUtil.putF(stringBuffer.toString(), this, this.METHOD);
         RTSLayer rtsLayer;
         for (int index = rtsLayerList.size() - 1; index >= 0; index--) {
             rtsLayer = ((RTSLayer) rtsLayerList.get(index));
@@ -165,9 +165,9 @@ public class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
             stringBuffer.appendint((viewPosition.getX() + rtsLayer.getHalfWidth()));
             stringBuffer.append(this.SPACE);
             stringBuffer.appendint((viewPosition.getY() + rtsLayer.getHalfHeight()));
-            this.logUtil.putF(stringBuffer.toString(), this, this.METHOD);
+            this.@logUtil.putF(stringBuffer.toString(), this, this.METHOD);
             if (this.rectangleCollisionUtil.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer.getHalfWidth(), viewPosition.getY() + rtsLayer.getHalfHeight())) {
-                this.logUtil.putF(new StringMaker().append(this.ADDING).append(rtsLayer.getName()).toString(), this, this.METHOD);
+                this.@logUtil.putF(new StringMaker().append(this.ADDING).append(rtsLayer.getName()).toString(), this, this.METHOD);
                 rtsLayer.select();
                 this.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer);
             }
@@ -226,7 +226,7 @@ public class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
     @Override
     public void setSelectedRtsFormInput(final RTSFormInput selectedRtsFormInput) {
         final LogUtil logUtil = LogUtil.getInstance();
-        this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().@START).append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, 'setSelectedRtsFormInput');
+        this.@logUtil.putF(new StringMaker().append(CommonLabels.getInstance().@START).append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, 'setSelectedRtsFormInput');
         super.setSelectedRtsFormInput(selectedRtsFormInput);
         this.setSelectedRtsLayer(CollidableDestroyableDamageableLayer.getNullInstance());
     }
@@ -281,7 +281,7 @@ public class HumanRTSPlayerGameInput extends RTSPlayerGameInput implements BaseM
                 gameCanvas.updateCurrentTouchInputFactory(endLevelTouchButtonsBuilder);
             }
         } else {
-            this.logUtil.putF('Set Player Default Form', this, 'setSelectedRTSLayer');
+            this.@logUtil.putF('Set Player Default Form', this, 'setSelectedRTSLayer');
             this.getRtsPlayerLayerInterface().setCurrentScrollSelectionForm(this.getRtsPlayerLayerInterface().getBuildingScrollSelectionForm());
             //   geographicMapCellPosition);
             this.setSelectedRtsFormInput(this.getRtsPlayerLayerInterface().getRTSFormInput());

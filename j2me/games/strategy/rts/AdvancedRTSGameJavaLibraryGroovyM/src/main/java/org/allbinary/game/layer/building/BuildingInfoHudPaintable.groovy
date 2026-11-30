@@ -48,31 +48,14 @@ public class BuildingInfoHudPaintable extends SelectionHudPaintable {
         NumberStringHud healthHud = numberStringHudFactory.@NULL_NUMBER_STRING_HUD;
         NumberStringHud maxHealthHud = numberStringHudFactory.@NULL_NUMBER_STRING_HUD;
         try {
-            int index = 0;
             final BasicHudFactory basicHudFactory = BasicHudFactory.getInstance();
             final BasicColor basicColor = this.getBasicColorP();
-            final int textX = this.textX;
-            final int y = this.y;
-            final int firstIndex = index;
-            //local class ProductivityNumberStringHud is a member class
-            ;
-            productivityHud = new ProductivityNumberStringHud();
-            index++;
-            final int secondIndex = index;
-            //local class EfficiencyNumberStringHud is a member class
-            ;
-            efficiencyHud = new EfficiencyNumberStringHud();
-            index++;
-            final String HEALTH = this.HEALTH;
-            final int thirdIndex = index;
-            //local class HealthNumberStringHud is a member class
-            ;
-            final int totalLength = HEALTH.length() + 1;
-            healthHud = new HealthNumberStringHud();
-            final int fourthIndex = index;
-            //local class MaxHealthNumberStringHud is a member class
-            ;
-            maxHealthHud = new MaxHealthNumberStringHud();
+            final int textX = this.@textX;
+            final int y = this.@y;
+            productivityHud = new BuildingNumberHud('Productivity:', 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+            efficiencyHud = new BuildingNumberHud('Efficiency:', 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+            healthHud = new BuildingNumberHud(this.HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+            maxHealthHud = new BuildingNumberHud('/ ', 99999, basicHudFactory, basicColor, textX, y, 3, this.HEALTH.length() + 1, false);
         } catch (Exception e) {
             final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.@EXCEPTION, this, commonStrings.@CONSTRUCTOR, e);
@@ -83,12 +66,47 @@ public class BuildingInfoHudPaintable extends SelectionHudPaintable {
         this.maxHealthHud = maxHealthHud;
     }
 
+    private static final class BuildingNumberHud extends NumberStringHud {
+        private final int baseTextX;
+
+        private final int baseY;
+
+        private final int row;
+
+        private final int prefixLength;
+
+        private final boolean positionBeforeMeasurement;
+
+        BuildingNumberHud(final String label, final int maximum, final BasicHudFactory basicHudFactory, final BasicColor basicColor, final int baseTextX, final int baseY, final int row, final int prefixLength, final boolean positionBeforeMeasurement) {
+            super(label, maximum, basicHudFactory.@ABSOLUTE, basicHudFactory.@HORIZONTAL, 0, basicColor);
+            this.baseTextX = baseTextX;
+            this.baseY = baseY;
+            this.row = row;
+            this.prefixLength = prefixLength;
+            this.positionBeforeMeasurement = positionBeforeMeasurement;
+        }
+
+        @Override
+        public void updateMeasurement(final Graphics graphics) {
+            if (!this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics);
+            }
+            final Font font = graphics.getFont();
+            this.@updateMaxWidth = this.baseTextX + this.prefixLength * font.getHeight();
+            this.@updateMaxHeight = this.baseY + this.row * font.getHeight();
+            if (this.positionBeforeMeasurement) {
+                super.updateMeasurement(graphics);
+            }
+        }
+
+    }
+
     @Override
     public void updateMeasurement(final Graphics graphics) {
         final Font font = graphics.getFont();
         final int totalLength = this.HEALTH.length() + MathUtil.getInstance().getTotalDigits(this.currentHealth);
-        this.maxHealthHud.setX(this.textX + MyFontProcessor.defaultStringWidth(font, totalLength));
-        this.myFontProcessor = MyFontProcessor.getInstance();
+        this.maxHealthHud.setX(this.@textX + MyFontProcessor.defaultStringWidth(font, totalLength));
+        this.@myFontProcessor = MyFontProcessor.getInstance();
     }
 
     @Override
@@ -103,12 +121,12 @@ public class BuildingInfoHudPaintable extends SelectionHudPaintable {
     @Override
     public void paint(Graphics graphics) {
         super.paint(graphics);
-        this.myFontProcessor.process(graphics);
+        this.@myFontProcessor.process(graphics);
         this.productivityHud.paint(graphics);
         this.efficiencyHud.paint(graphics);
         this.healthHud.paint(graphics);
         this.maxHealthHud.paint(graphics);
-        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
+        this.getAnimationInterface().paintXY(graphics, this.@imageX, this.@y);
     }
 
     @Override
@@ -120,7 +138,7 @@ public class BuildingInfoHudPaintable extends SelectionHudPaintable {
         this.efficiencyHud.set(Math.divideExact(buildingLayer.getEfficiency(), 100));
         this.currentHealth = buildingLayer.getHealthInterface().getHealth();
         this.healthHud.set(this.currentHealth);
-        this.myFontProcessor = this.updateMyFontProcessor;
+        this.@myFontProcessor = this.@updateMyFontProcessor;
         this.maxHealthHud.set(buildingLayer.getHealthInterface().getMaxHealth());
     }
 
@@ -128,66 +146,6 @@ public class BuildingInfoHudPaintable extends SelectionHudPaintable {
         this.rtsLayer = rtsLayer;
     }
 
-
-    class ProductivityNumberStringHud extends NumberStringHud {
-        ProductivityNumberStringHud() {
-            super('Productivity:', 999, basicHudFactory.@ABSOLUTE, basicHudFactory.@HORIZONTAL, 0, basicColor);
-        }
-
-        @Override
-        public void updateMeasurement(final Graphics graphics) {
-            final Font font = graphics.getFont();
-            this.updateMaxWidth = textX;
-            this.updateMaxHeight = y + ((firstIndex + 1) * font.getHeight());
-            super.updateMeasurement(graphics);
-        }
-
-    }
-
-    class EfficiencyNumberStringHud extends NumberStringHud {
-        EfficiencyNumberStringHud() {
-            super('Efficiency:', 999, basicHudFactory.@ABSOLUTE, basicHudFactory.@HORIZONTAL, 0, basicColor);
-        }
-
-        @Override
-        public void updateMeasurement(final Graphics graphics) {
-            super.updateMeasurement(graphics);
-            final Font font = graphics.getFont();
-            this.updateMaxWidth = textX;
-            this.updateMaxHeight = y + ((secondIndex + 1) * font.getHeight());
-        }
-
-    }
-
-    class HealthNumberStringHud extends NumberStringHud {
-        HealthNumberStringHud() {
-            super(HEALTH, 99999, basicHudFactory.@ABSOLUTE, basicHudFactory.@HORIZONTAL, 0, basicColor);
-        }
-
-        @Override
-        public void updateMeasurement(final Graphics graphics) {
-            final Font font = graphics.getFont();
-            this.updateMaxWidth = textX;
-            this.updateMaxHeight = y + ((thirdIndex + 1) * font.getHeight());
-            super.updateMeasurement(graphics);
-        }
-
-    }
-
-    class MaxHealthNumberStringHud extends NumberStringHud {
-        MaxHealthNumberStringHud() {
-            super('/ ', 99999, basicHudFactory.@ABSOLUTE, basicHudFactory.@HORIZONTAL, 0, basicColor);
-        }
-
-        @Override
-        public void updateMeasurement(final Graphics graphics) {
-            super.updateMeasurement(graphics);
-            final Font font = graphics.getFont();
-            this.updateMaxWidth = textX + (totalLength * font.getHeight());
-            this.updateMaxHeight = y + ((fourthIndex + 1) * font.getHeight());
-        }
-
-    }
 }
 
 

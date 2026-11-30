@@ -142,7 +142,7 @@ public class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
         this.healthInterface = healthInterface;
         this.rtsFormInput = rtsFormInput;
         //this.setPosition(x - this.getWidth() / 2, y - this.getHeight() / 2);
-        this.setPosition(x, y, this.z);
+        this.setPosition(x, y, this.@z);
         this.verticleBuildAnimationInterface = ((IndexedAnimation) verticleBuildAnimationInterfaceFactoryInterface.getInstance(0));
         this.buildAnimationInterface = buildAnimationInterfaceFactoryInterface.getInstance(0);
         this.baseAnimationInterface = baseAnimationInterfaceFactoryInterface.getInstance(0);
@@ -162,7 +162,7 @@ public class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
     @Override
     public void setAllBinaryGameLayerManager(final AllBinaryGameLayerManager allBinaryGameLayerManager) throws Exception {
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager);
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
         final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
         final TileLayerPositionIntoViewPosition viewPosition2 = ((TileLayerPositionIntoViewPosition) this.getViewPosition());
@@ -230,7 +230,7 @@ public class RTSLayer extends MultiPlayerGameLayer implements TickableInterface,
                 this.build();
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'processTick', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'processTick', e);
         }
     }
 

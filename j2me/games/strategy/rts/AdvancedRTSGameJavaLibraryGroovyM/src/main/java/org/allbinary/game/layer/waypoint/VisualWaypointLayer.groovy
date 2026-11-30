@@ -19,7 +19,7 @@ public class VisualWaypointLayer extends WaypointLayer {
     @Override
     public SelectionHudPaintable createHudPaintable() {
         WaypointInfoHudPaintable rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.getInstance();
-        rtsLayerHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor());
+        rtsLayerHudPaintable.setBasicColorP(this.@allBinaryGameLayerManagerP.getForegroundBasicColor());
         rtsLayerHudPaintable.setRtsLayer(this);
         return rtsLayerHudPaintable;
     }

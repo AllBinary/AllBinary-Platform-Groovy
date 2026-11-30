@@ -208,7 +208,7 @@
 
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midp</artifactId>
+            <artifactId>microemu-midp-for-polyglotGroovy</artifactId>
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -295,7 +295,7 @@
         <dependency>
             <groupId>org.microemu</groupId>
             <artifactId>microemu-jsr-135</artifactId>
-            <version>2.0.4</version>
+            <version>3.0.0-SNAPSHOT</version><!-- desktop uses 3.0.0 microemu: javax.microedition.media.Player for groovyc -->
             <optional>true</optional>
         </dependency>
         <dependency>
@@ -542,6 +542,13 @@
             <groupId>org.allbinary</groupId>
             <artifactId>YourXmlRpcJavaLibraryGroovy</artifactId>
             <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- groovyc needs the classes in the signatures of the classes it uses. Added by GroovyPomTransitiveDependencyAdder. -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135Groovy</artifactId>
+            <version>2.0.4</version>
             <optional>true</optional>
         </dependency>
     </dependencies>

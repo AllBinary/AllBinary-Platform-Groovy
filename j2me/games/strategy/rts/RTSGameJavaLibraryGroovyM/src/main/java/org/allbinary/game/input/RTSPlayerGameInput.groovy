@@ -90,10 +90,10 @@ public class RTSPlayerGameInput extends PlayerGameInput {
 
     public void onDisplayChangeEvent(DisplayChangeEvent displayChangeEvent) {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, 'onDisplayChangeEvent');
+            this.@logUtil.putF(this.@commonStrings.@START, this, 'onDisplayChangeEvent');
             this.getRTSLayerInfoPaintable().update();
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'onDisplayChangeEvent', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'onDisplayChangeEvent', e);
         }
     }
 
@@ -141,7 +141,7 @@ public class RTSPlayerGameInput extends PlayerGameInput {
                 this.update();
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.gameInputStrings.@PROCESS_INPUT, e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@gameInputStrings.@PROCESS_INPUT, e);
         }
     }
 
@@ -170,7 +170,7 @@ public class RTSPlayerGameInput extends PlayerGameInput {
             this.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition);
         } else {
             final CommonLabels commonLabels = CommonLabels.getInstance();
-            this.logUtil.putF(new StringMaker().append('Off Of Map -').append(commonLabels.@WIDTH_LABEL).appendint(allBinaryTiledLayer.getWidth()).append(commonLabels.@HEIGHT_LABEL).appendint(allBinaryTiledLayer.getHeight()).toString(), this, 'select');
+            this.@logUtil.putF(new StringMaker().append('Off Of Map -').append(commonLabels.@WIDTH_LABEL).appendint(allBinaryTiledLayer.getWidth()).append(commonLabels.@HEIGHT_LABEL).appendint(allBinaryTiledLayer.getHeight()).toString(), this, 'select');
         }
     }
 
@@ -217,7 +217,7 @@ public class RTSPlayerGameInput extends PlayerGameInput {
 
     /**      * @param selectedRtsFormInput the selectedRtsFormInput to set      */
     public void setSelectedRtsFormInput(RTSFormInput selectedRtsFormInput) {
-        this.logUtil.putF(new StringMaker().append('RTSFormInput: ').append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, 'setSelectedRtsFormInput');
+        this.@logUtil.putF(new StringMaker().append('RTSFormInput: ').append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, 'setSelectedRtsFormInput');
         this.selectedRtsFormInput = selectedRtsFormInput;
     }
 

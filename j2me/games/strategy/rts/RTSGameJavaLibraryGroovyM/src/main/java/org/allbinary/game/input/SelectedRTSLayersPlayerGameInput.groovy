@@ -167,7 +167,7 @@ public class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
                 this.update();
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.gameInputStrings.@PROCESS_INPUT, e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@gameInputStrings.@PROCESS_INPUT, e);
         }
     }
 
@@ -196,7 +196,7 @@ public class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         if (selectedLayer != null) {
             stringBuffer.append(selectedLayer.getName());
         }
-        this.logUtil.putF(stringBuffer.toString(), this, 'setSelectedRTSLayer');
+        this.@logUtil.putF(stringBuffer.toString(), this, 'setSelectedRTSLayer');
         this.paintSelectedRTSLayersList = BasicArrayListUtil.getInstance().getImmutableInstance();
         this.selectRTSLayerVisitorInterface.visit(selectedLayer);
         this.deselectAll();
@@ -206,7 +206,7 @@ public class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
             final BasicArrayList tempList = this.getPreSelectedRTSLayersList();
             this.preSelectedRTSLayersList = this.selectedRTSLayersList;
             this.selectedRTSLayersList = tempList;
-            this.logUtil.putF(new StringMaker().append('Preselected: ').append(this.preSelectedRTSLayersList.toString()).toString(), this, 'setSelectedRTSLayer');
+            this.@logUtil.putF(new StringMaker().append('Preselected: ').append(this.preSelectedRTSLayersList.toString()).toString(), this, 'setSelectedRTSLayer');
         }
         //this.selectedRTSLayersList.clear();
         if (selectedLayer !== CollidableDestroyableDamageableLayer.getNullInstance()) {
@@ -227,7 +227,7 @@ public class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         final StringMaker stringBuffer = new StringMaker();
         stringBuffer.append('Select all Preselected: ');
         stringBuffer.append(this.preSelectedRTSLayersList.toString());
-        this.logUtil.putF(stringBuffer.toString(), this, 'selectAllPreselected');
+        this.@logUtil.putF(stringBuffer.toString(), this, 'selectAllPreselected');
         for (int index = this.preSelectedRTSLayersList.size() - 1; index >= 0; index--) {
             RTSLayer rtsLayer = ((RTSLayer) this.preSelectedRTSLayersList.get(index));
             rtsLayer.select();
@@ -238,7 +238,7 @@ public class SelectedRTSLayersPlayerGameInput extends PlayerGameInput {
         final StringMaker stringBuffer = new StringMaker();
         stringBuffer.append('Deselect all Preselected: ');
         stringBuffer.append(this.preSelectedRTSLayersList.toString());
-        this.logUtil.putF(stringBuffer.toString(), this, 'deselectAllPreselected');
+        this.@logUtil.putF(stringBuffer.toString(), this, 'deselectAllPreselected');
         for (int index = this.preSelectedRTSLayersList.size() - 1; index >= 0; index--) {
             RTSLayer rtsLayer = ((RTSLayer) this.preSelectedRTSLayersList.get(index));
             rtsLayer.deselect();

@@ -17,37 +17,37 @@ public class LazyProgressCanvas extends ProgressCanvas {
     @Override
     public void start() {
         super.start();
-        this.hasPainted = false;
+        this.@hasPainted = false;
     }
 
     @Override
     public void end() {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, this.commonStrings.@END_METHOD_NAME);
+            this.@logUtil.putF(this.@commonStrings.@START, this, this.@commonStrings.@END_METHOD_NAME);
             this.endActual();
-            this.paintable = this.GAUGE_PAINTABLE;
+            this.@paintable = this.@GAUGE_PAINTABLE;
             ImageCacheFactory.getInstance().runTask();
             ImageCacheFactory.getInstance().progressEnded();
         } catch (Exception e) {
-            this.logUtil.putF(this.commonStrings.@EXCEPTION, this, this.commonStrings.@END_METHOD_NAME);
+            this.@logUtil.putF(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@END_METHOD_NAME);
         }
     }
 
     @Override
     public void inGame() {
-        this.inGameProcessor = Processor.getInstance();
+        this.@inGameProcessor = Processor.getInstance();
     }
 
     @Override
     public void endFromInitialLazyLoadingComplete() {
         super.endFromInitialLazyLoadingComplete();
         //this.logUtil.putF(this.commonStrings.START, this, END_FROM_INITIAL_LAZY_LOADING_COMPLETE);
-        this.paintable = NullPaintable.getInstance();
+        this.@paintable = NullPaintable.getInstance();
     }
 
     @Override
     public void endIfPaintedSinceStart() {
-        if (this.paintable === this.GAUGE_PAINTABLE && this.hasPainted) {
+        if (this.@paintable === this.@GAUGE_PAINTABLE && this.@hasPainted) {
             this.endFromInitialLazyLoadingComplete();
         }
     }

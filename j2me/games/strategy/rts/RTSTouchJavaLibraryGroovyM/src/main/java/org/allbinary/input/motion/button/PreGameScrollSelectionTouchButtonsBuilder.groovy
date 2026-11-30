@@ -14,7 +14,7 @@ public class PreGameScrollSelectionTouchButtonsBuilder extends BaseTouchInput {
     @Override
     public BasicArrayList getList() {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, this.commonStrings.@GET_LIST);
+            this.logUtil.putF(this.@commonStrings.@START, this, this.@commonStrings.@GET_LIST);
             final BasicArrayList list = new BasicArrayListD();
             final TouchButtonLocationHelper touchButtonLocationHelper = new TouchButtonLocationHelper();
             //PreLogUtil.put(touchButtonLocationHelper.toString(), this, this.commonStrings.GET_LIST);
@@ -30,7 +30,7 @@ public class PreGameScrollSelectionTouchButtonsBuilder extends BaseTouchInput {
             list.add(START);
             return list;
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@GET_LIST, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@GET_LIST, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }
     }

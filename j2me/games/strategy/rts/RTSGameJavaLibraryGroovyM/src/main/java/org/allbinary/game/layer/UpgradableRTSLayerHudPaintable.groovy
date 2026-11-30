@@ -50,10 +50,10 @@ public class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     public void update() {
         super.update();
         final CommonButtons commonButtons = CommonButtons.getInstance();
-        this.costY = (this.y + commonButtons.@STANDARD_BUTTON_SIZE);
-        this.costY1 = (this.y + commonButtons.@STANDARD_BUTTON_SIZE - this.charHeight);
+        this.costY = (this.@y + commonButtons.@STANDARD_BUTTON_SIZE);
+        this.costY1 = (this.@y + commonButtons.@STANDARD_BUTTON_SIZE - this.charHeight);
         /*          * probably not needed anymore         if(!AndroidUtil.isAndroid())         {             this.costY1 = this.costY;         } else         {             this.costY1 = (this.y + TouchButtonInput.STANDARD_BUTTON_SIZE - (charHeight));         }         */
-        this.percentCompleteX2 = this.imageX + commonButtons.@STANDARD_BUTTON_SIZE - this.charWidth;
+        this.percentCompleteX2 = this.@imageX + commonButtons.@STANDARD_BUTTON_SIZE - this.charWidth;
         final DisplayInfoSingleton displayInfoSingleton = DisplayInfoSingleton.getInstance();
         //!AndroidUtil.isAndroid()
         if (displayInfoSingleton.getLastWidth() > 320) {
@@ -100,11 +100,11 @@ public class UpgradableRTSLayerHudPaintable extends SelectionHudPaintable {
     public void paint(Graphics graphics) {
         super.paint(graphics);
         this.rtsLayerCompositePaintableLateInit.paint(graphics);
-        graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0);
+        graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.@imageX + this.percentCompleteX, this.costY, 0);
         //(myFont.DEFAULT_CHAR_WIDTH * 4)
         graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0);
         // myFont.DEFAULT_CHAR_HEIGHT), 0);
-        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
+        this.getAnimationInterface().paintXY(graphics, this.@imageX, this.@y);
     }
 
     public void setRtsLayer(RTSLayer rtsLayer) {

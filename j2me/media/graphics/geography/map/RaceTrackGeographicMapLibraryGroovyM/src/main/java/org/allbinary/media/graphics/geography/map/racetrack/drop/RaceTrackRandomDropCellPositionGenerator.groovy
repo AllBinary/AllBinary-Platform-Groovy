@@ -51,7 +51,7 @@ public class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellP
 
     @Override
     protected void drop(AllBinaryLayerManager allBinaryLayerManager, int index) throws Exception {
-        GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) this.list.get(index));
+        GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) this.@list.get(index));
         // (RaceTrackGeographicMapCellType) this.typeList.get(index);
         GPoint point = geographicMapCellPosition.getPoint();
         int randomCell = this.myRandomFactory.getAbsoluteNextInt(this.totalCells);
@@ -60,7 +60,7 @@ public class RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellP
         int x = point.getX() + (row * this.cellWidth);
         int y = point.getY() + (column * this.cellHeight);
         PickedUpLayerInterfaceFactoryInterface pickedUpLayerInterfaceFactory = DropLayerFactory.getInstance().getRandomInstance();
-        AllBinaryTiledLayer tiledLayer = this.raceTrackGeographicMap.getAllBinaryTiledLayer();
+        AllBinaryTiledLayer tiledLayer = this.@raceTrackGeographicMap.getAllBinaryTiledLayer();
         RaceTrackPickupLayer pickupLayer = ((RaceTrackPickupLayer) PickupLayerCircularStaticPool.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3));
         pickupLayer.setTiledLayer(tiledLayer);
         /*          * PickedUpLayerInterfaceFactoryInterface          * pickedUpLayerInterfaceFactoryInterface =          * pickupLayer.getPickedUpLayerInterfaceFactoryInterface();          *           * IndexedAnimationInterface iconIndexedAnimationInterface =          * (IndexedAnimationInterface) ((IconLayer)          * pickedUpLayerInterfaceFactoryInterface.getIconLayer()).getAnimationInterface();          *           * IndexedAnimationInterface indexedAnimationInterface =          * (IndexedAnimationInterface)          * pickedUpLayerInterfaceFactoryInterface.getAnimationInterface();          *           * if(raceTrackGeographicMapCellType ==          * RaceTrackGeographicMapCellType.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) {          * indexedAnimationInterface.setFrame(0);          * iconIndexedAnimationInterface.setFrame(0); } else {          * indexedAnimationInterface.setFrame(1);          * iconIndexedAnimationInterface.setFrame(1); }          */

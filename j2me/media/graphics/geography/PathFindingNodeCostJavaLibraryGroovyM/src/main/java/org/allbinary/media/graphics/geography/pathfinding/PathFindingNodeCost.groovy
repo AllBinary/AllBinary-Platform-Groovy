@@ -20,7 +20,7 @@ public class PathFindingNodeCost extends PathFindingNode implements Comparable<P
         super(parent, geographicMapCellPosition);
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
         /*       if(this.getParent() == null)       {          this.logUtil.putF("No Parent", this, this.commonStrings.CONSTRUCTOR);       }          */
-        if (this.geographicMapCellPosition == null) {
+        if (this.@geographicMapCellPosition == null) {
             throw new Exception('No GeographicMapCellPosition');
         }
         if (this.getPathFindingNodeCostInfo() == null) {
@@ -47,8 +47,8 @@ public class PathFindingNodeCost extends PathFindingNode implements Comparable<P
         stringBuffer.append(CommonLabels.getInstance().@COLON_SEP);
         stringBuffer.append(this.getPathFindingNodeCostInfo().toString());
         stringBuffer.append(' Path: ');
-        stringBuffer.append(this.geographicMapCellPosition.toString());
-        PathFindingNode pathFindingNode = ((PathFindingNode) this.parent);
+        stringBuffer.append(this.@geographicMapCellPosition.toString());
+        PathFindingNode pathFindingNode = ((PathFindingNode) this.@parent);
         while (pathFindingNode != null) {
             stringBuffer.append(pathFindingNode.@geographicMapCellPosition.toString());
             stringBuffer.append(this.commonSeps.@SPACE);

@@ -27,52 +27,52 @@ public class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
 
     public void addUnit(RTSLayer rtsLayer) {
         this.unitsList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void addWaypoint(RTSLayer rtsLayer) {
         this.waypointsList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void addBase(RTSLayer rtsLayer) {
         this.baseList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void addGarrison(RTSLayer rtsLayer) {
         this.garrisonList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void addHouse(RTSLayer rtsLayer) {
         this.houseList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void addLab(RTSLayer rtsLayer) {
         this.labList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void addFactory(RTSLayer rtsLayer) {
         this.factoryList.add(rtsLayer);
         this.buildingList.add(rtsLayer);
-        this.rtsLayerList.add(rtsLayer);
+        this.@rtsLayerList.add(rtsLayer);
     }
 
     public void removeUnit(AllBinaryGameLayer gameLayer) {
         this.unitsList.remove(gameLayer);
-        this.rtsLayerList.remove(gameLayer);
+        this.@rtsLayerList.remove(gameLayer);
     }
 
     public void removeWaypoint(AllBinaryGameLayer gameLayer) {
         this.waypointsList.remove(gameLayer);
-        this.rtsLayerList.remove(gameLayer);
+        this.@rtsLayerList.remove(gameLayer);
     }
 
     /**      * @return the unitsList      */
@@ -118,15 +118,15 @@ public class AdvancedPlayerOwnedRTSLayers extends PlayerOwnedRTSLayers {
         this.buildingList.add(layerInterface);
         /*         final StringMaker stringBuffer = new StringMaker();          stringBuffer.append("removeBuilding: ");         stringBuffer.append(layerInterface.getName());                  this.logUtil.putF(stringBuffer.toString(), this, "removeBuilding");         */
         if (this.getBaseList().remove(layerInterface)) {
-            this.rtsLayerList.remove(layerInterface);
+            this.@rtsLayerList.remove(layerInterface);
         } else if (this.getFactoryList().remove(layerInterface)) {
-            this.rtsLayerList.remove(layerInterface);
+            this.@rtsLayerList.remove(layerInterface);
         } else if (this.getGarrisonList().remove(layerInterface)) {
-            this.rtsLayerList.remove(layerInterface);
+            this.@rtsLayerList.remove(layerInterface);
         } else if (this.getLabList().remove(layerInterface)) {
-            this.rtsLayerList.remove(layerInterface);
+            this.@rtsLayerList.remove(layerInterface);
         } else if (this.getHouseList().remove(layerInterface)) {
-            this.rtsLayerList.remove(layerInterface);
+            this.@rtsLayerList.remove(layerInterface);
         }
     }
 

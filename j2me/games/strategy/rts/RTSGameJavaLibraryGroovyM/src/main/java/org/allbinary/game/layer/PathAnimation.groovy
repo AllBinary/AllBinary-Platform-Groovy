@@ -67,13 +67,13 @@ public class PathAnimation extends Animation {
                     for (int index = 0; index < size - 1; index++) {
                         if (index == start) {
                             this.setBasicColorP(this.startColor);
-                            this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
+                            this.@basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
                         } else if (geographicMapCellHistory.isVisited(geographicMapCellPosition)) {
                             this.setBasicColorP(this.endColor);
-                            this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
+                            this.@basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
                         } else {
                             this.setBasicColorP(this.middleColor);
-                            this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
+                            this.@basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor());
                         }
                         geographicMapCellPosition = ((GeographicMapCellPosition) list.get(index));
                         //final RaceTrackGeographicMapCellType geographicMapCellType = (RaceTrackGeographicMapCellType) geographicMapInterface.getCellTypeAt(geographicMapCellPosition);

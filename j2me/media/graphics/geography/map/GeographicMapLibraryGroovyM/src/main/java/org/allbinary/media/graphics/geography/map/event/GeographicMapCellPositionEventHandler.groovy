@@ -48,20 +48,20 @@ public class GeographicMapCellPositionEventHandler extends BasicEventHandler {
                 MiniMapLayer miniMapLayer = ((MiniMapLayer) this.list.get(index));
                 miniMapLayer.onGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
             }
         }
         super.fireEvent(eventObject);
     }
 
     public synchronized void fireRemoveEvent(AllBinaryEventObject eventObject) throws Exception {
-        BasicArrayList list = this.eventListenerInterfaceList;
+        BasicArrayList list = this.@eventListenerInterfaceList;
         for (int index = this.list.size(); --index >= 0; ) {
             try {
                 MiniMapLayer miniMapLayer = ((MiniMapLayer) this.list.get(index));
                 miniMapLayer.onRemoveGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
             }
         }
         EventListenerInterface eventListenerInterface;
@@ -73,7 +73,7 @@ public class GeographicMapCellPositionEventHandler extends BasicEventHandler {
                 geographicMapCellPositionEventListenerInterface = (((GeographicMapCellPositionEventListenerInterface) eventListenerInterface));
                 geographicMapCellPositionEventListenerInterface.onRemoveGeographicMapCellPositionEvent(((GeographicMapCellPositionEvent) eventObject));
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
             }
         }
     }

@@ -50,7 +50,7 @@ public class LazyImageRotationAnimation extends RotationAnimation {
         //this.logUtil.putF(this.NULL_INDEX_ANIMATION.toString(), this, this.commonStrings.PROCESS);
         //local class ActualRotationAnimation is a member class
         ;
-        this.animation = new ActualRotationAnimation(this);
+        this.animation = new ActualRotationAnimation(this, animationBehavior);
     }
 
     private static final String SET_REAL_ANIMATION = 'setRealAnimation';
@@ -62,7 +62,7 @@ public class LazyImageRotationAnimation extends RotationAnimation {
             this.animation = ((IndexedAnimation) this.animationInterfaceFactoryInterface.getInstance(this.instanceId));
             this.animation.setState(animation);
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, LazyImageRotationAnimation.SET_REAL_ANIMATION, e);
         }
     }
 
@@ -238,7 +238,7 @@ public class LazyImageRotationAnimation extends RotationAnimation {
         try {
             this.animation.paintXY(graphics, x, y);
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@PROCESS, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@PROCESS, e);
         }
     }
 
@@ -247,7 +247,7 @@ public class LazyImageRotationAnimation extends RotationAnimation {
         try {
             this.animation.paintThreedXYZ(graphics, x, y, z);
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@PROCESS, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@PROCESS, e);
         }
     }
 
@@ -263,8 +263,9 @@ public class LazyImageRotationAnimation extends RotationAnimation {
 
         private int index;
 
-        public ActualRotationAnimation(LazyImageRotationAnimation lazyImageRotationAnimation) {
+        public ActualRotationAnimation(LazyImageRotationAnimation lazyImageRotationAnimation, AnimationBehavior animationBehavior) {
             super(AngleInfo.getInstance(AngleFactory.getInstance().@QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
+            this.@animationBehavior = animationBehavior;
             this.lazyImageRotationAnimation = lazyImageRotationAnimation;
         }
 
@@ -285,7 +286,7 @@ public class LazyImageRotationAnimation extends RotationAnimation {
                 this.lazyImageRotationAnimation.@animation = this.lazyImageRotationAnimation.@NULL_INDEX_ANIMATION;
             } catch (Exception e) {
                 final LogUtil logUtil = LogUtil.getInstance();
-                logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@PROCESS, e);
+                logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@PROCESS, e);
             }
         }
 
@@ -296,10 +297,11 @@ public class LazyImageRotationAnimation extends RotationAnimation {
                 this.lazyImageRotationAnimation.@animation = this.lazyImageRotationAnimation.@NULL_INDEX_ANIMATION;
             } catch (Exception e) {
                 final LogUtil logUtil = LogUtil.getInstance();
-                logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@PROCESS, e);
+                logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@PROCESS, e);
             }
         }
 
+        private AnimationBehavior animationBehavior;
     }
 }
 

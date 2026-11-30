@@ -167,7 +167,7 @@ public class OpenGLESGL10Image extends OpenGLESImage {
         final GL10 gl10 = ((GL10) gl);
         if (super.initTexture(gl10)) {
             //}
-            this.textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true);
+            this.@textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true);
             gl10.glDisable(GL10.GL_TEXTURE_2D);
             this.openGLESImageDraw = this.realOpenGLESImageDraw;
             OpenGLLogUtil.getInstance().logError(gl10, this);

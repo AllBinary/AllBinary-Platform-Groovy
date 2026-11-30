@@ -75,13 +75,13 @@ public class ScrollMapPlayerGameInput extends PlayerGameInput {
         AllBinaryTiledLayer terrainTiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
         DisplayInfoSingleton displayInfo = DisplayInfoSingleton.getInstance();
         if (anchor == Graphics.TOP) {
-            this.logUtil.putF('Top', this, 'scrollY');
+            this.@logUtil.putF('Top', this, 'scrollY');
         } else if (anchor == Graphics.BOTTOM) {
-            this.logUtil.putF('Bottom', this, 'scrollY');
+            this.@logUtil.putF('Bottom', this, 'scrollY');
             int diffY = (terrainTiledLayer.getHeight() - displayInfo.getLastHeight());
             this.move(0, diffY);
         } else if (anchor == Graphics.VCENTER) {
-            this.logUtil.putF('Center', this, 'scrollY');
+            this.@logUtil.putF('Center', this, 'scrollY');
             //Already sees bottom but I want the map at the Center
             int diffY = Math.divideExact((terrainTiledLayer.getHeight() - displayInfo.getLastHeight()), 2);
             this.move(0, diffY);
@@ -145,7 +145,7 @@ public class ScrollMapPlayerGameInput extends PlayerGameInput {
                 this.update();
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.gameInputStrings.@PROCESS_INPUT, e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@gameInputStrings.@PROCESS_INPUT, e);
         }
     }
 

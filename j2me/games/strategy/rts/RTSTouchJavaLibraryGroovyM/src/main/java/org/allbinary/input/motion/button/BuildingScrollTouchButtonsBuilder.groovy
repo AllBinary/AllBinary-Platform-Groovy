@@ -14,7 +14,7 @@ public class BuildingScrollTouchButtonsBuilder extends BaseTouchInput {
     @Override
     public BasicArrayList getList() {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, this.commonStrings.@CONSTRUCTOR);
+            this.logUtil.putF(this.@commonStrings.@START, this, this.@commonStrings.@CONSTRUCTOR);
             final BasicArrayList list = new BasicArrayListD();
             final TouchButtonLocationHelper touchButtonLocationHelper = new TouchButtonLocationHelper();
             final CommonButtons commonButtons = CommonButtons.getInstance();
@@ -27,7 +27,7 @@ public class BuildingScrollTouchButtonsBuilder extends BaseTouchInput {
             list.add(RIGHT);
             return list;
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@CONSTRUCTOR, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@CONSTRUCTOR, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }
     }

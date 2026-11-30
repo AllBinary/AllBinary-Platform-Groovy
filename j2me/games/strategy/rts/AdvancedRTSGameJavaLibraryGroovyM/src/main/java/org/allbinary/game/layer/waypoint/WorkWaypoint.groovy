@@ -24,13 +24,13 @@ public class WorkWaypoint extends Waypoint {
 
     public void visit(final UnitLayer unitLayer) throws Exception {
         //Only visit waypoint if in same group
-        if (unitLayer.getGroupInterface()[0] !== this.ownerLayer.getGroupInterface()[0]) {
+        if (unitLayer.getGroupInterface()[0] !== this.@ownerLayer.getGroupInterface()[0]) {
             return;
         }
         final int size = this.getConnectedWaypointList().size();
         if (size > 0) {
             //Remove Resources
-            final BasicArrayList occupyList = this.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList();
+            final BasicArrayList occupyList = this.@ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList();
             boolean outOfResources = true;
             GeologicalGeographicMapCellPosition geologicalGeographicMapCellPosition;
             GeologicalResource geologicalResource;
@@ -46,8 +46,8 @@ public class WorkWaypoint extends Waypoint {
                 }
             }
             //Only update if it is shown
-            final WaypointInfoHudPaintable waypointInfoHudPaintable = ((WaypointInfoHudPaintable) this.ownerLayer.getHudPaintable());
-            if (this.ownerLayer === waypointInfoHudPaintable.getRtsLayer()) {
+            final WaypointInfoHudPaintable waypointInfoHudPaintable = ((WaypointInfoHudPaintable) this.@ownerLayer.getHudPaintable());
+            if (this.@ownerLayer === waypointInfoHudPaintable.getRtsLayer()) {
                 waypointInfoHudPaintable.updateSelectionInfo();
             }
             //Stop if our of resources

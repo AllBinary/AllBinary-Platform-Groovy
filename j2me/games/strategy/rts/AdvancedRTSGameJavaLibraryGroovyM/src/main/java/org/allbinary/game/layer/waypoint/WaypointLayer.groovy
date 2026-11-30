@@ -26,13 +26,13 @@ public class WaypointLayer extends AdvancedRTSGameLayer {
         //this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.setCollidableInferface(new CollidableWaypointBehavior(true));
         this.getWaypointBehavior().setWaypoint(new Waypoint(this, AttackSound.getInstance()));
-        this.setAnimationInterface(this.indexedButShouldBeRotationAnimationInterface);
+        this.setAnimationInterface(this.@indexedButShouldBeRotationAnimationInterface);
     }
 
     /*     public WaypointLayer()         throws Exception     {         super();     }     */
     @Override
     public void construct(RTSPlayerLayerInterface rtsPlayerLayerInterface) {
-        this.percentCompleteP = 100;
+        this.@percentCompleteP = 100;
         //Bots don't show waypoints
         this.initVisibility(rtsPlayerLayerInterface);
     }
@@ -47,9 +47,9 @@ public class WaypointLayer extends AdvancedRTSGameLayer {
     @Override
     public void processTick(AllBinaryLayerManager allBinaryLayerManager) {
         try {
-            this.indexedButShouldBeRotationAnimationInterface.nextFrame();
+            this.@indexedButShouldBeRotationAnimationInterface.nextFrame();
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'processTick', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'processTick', e);
         }
     }
 

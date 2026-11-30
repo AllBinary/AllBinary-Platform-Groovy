@@ -48,7 +48,7 @@
 
         <dependency>
             <groupId>org.microemu</groupId>
-            <artifactId>microemu-midp</artifactId>
+            <artifactId>microemu-midp-for-polyglotGroovy</artifactId>
             <version>3.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
@@ -75,6 +75,40 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>J2MEExceptionLibraryGroovy</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- groovyc needs the classes in the signatures of the Java microemu jar (its optional dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempMIDPJavaLibraryGroovy</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- groovyc needs the classes in the signatures of the Java microemu jar (its optional dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEWindowingJavaLibraryGroovy</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- groovyc needs the classes in the signatures of the Java microemu jar (its optional dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEUtilJavaLibraryGroovy</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- groovyc needs the classes in the signatures of the classes it uses. Added by GroovyPomTransitiveDependencyAdder. -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogNoPlatformJavaLibraryGroovy</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LoggingJ2MEExceptionGroovy</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>

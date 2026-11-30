@@ -64,7 +64,7 @@ public class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
                 throw new Exception('Start should not be End: ' + endGeographicMapCellPosition);
             }
         }
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
         final RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) geographicMapInterface);
         final GeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = raceTrackGeographicMap.getGeographicMapCellTypeFactory();
@@ -87,7 +87,7 @@ public class MultipassNoCacheWaypoint extends WaypointBase implements BuildingEv
                 this.logUtil.putF('pathFindingInfo: ' + pathFindingInfo, this, 'getPathsList');
                 return BasicArrayListUtil.getInstance().getImmutableInstance();
             }
-            final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+            final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
             final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
             final BasicArrayList list = PathGenerator.getInstance().createN(geographicMapInterface, pathFindingInfo, 2, multipassState);
             if (list != null && list !== BasicArrayListUtil.getInstance().getImmutableInstance()) {

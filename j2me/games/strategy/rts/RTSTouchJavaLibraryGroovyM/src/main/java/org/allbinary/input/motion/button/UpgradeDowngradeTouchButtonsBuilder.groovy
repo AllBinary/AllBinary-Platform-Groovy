@@ -17,7 +17,7 @@ public class UpgradeDowngradeTouchButtonsBuilder extends BaseTouchInput {
     @Override
     public BasicArrayList getList() {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, this.commonStrings.@CONSTRUCTOR);
+            this.logUtil.putF(this.@commonStrings.@START, this, this.@commonStrings.@CONSTRUCTOR);
             final BasicArrayList list = new BasicArrayListD();
             final TouchButtonLocationHelper touchButtonLocationHelper = new TouchButtonLocationHelper();
             final CellPositionFactory cellPositionFactory = CellPositionFactory.getInstance();
@@ -33,7 +33,7 @@ public class UpgradeDowngradeTouchButtonsBuilder extends BaseTouchInput {
             }
             return list;
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@CONSTRUCTOR, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@CONSTRUCTOR, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }
     }

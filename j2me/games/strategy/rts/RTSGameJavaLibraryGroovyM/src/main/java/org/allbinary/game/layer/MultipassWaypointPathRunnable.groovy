@@ -91,8 +91,8 @@ public class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
 
     @Override
     public void setRunning(boolean isRunning) {
-        this.runningP = isRunning;
-        if (this.runningP) {
+        this.@runningP = isRunning;
+        if (this.@runningP) {
             this.reset();
             this.done = false;
         }
@@ -138,16 +138,16 @@ public class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
 
     private void processFirstRunnable() {
         try {
-            this.pathFindingLayer.getWaypointRunnableLogHelper().start(this.pathFindingLayer);
+            this.@pathFindingLayer.getWaypointRunnableLogHelper().start(this.@pathFindingLayer);
             this.reset2();
-            final GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
+            final GeographicMapCellPosition geographicMapCellPosition = this.@pathFindingLayer.getCurrentGeographicMapCellPosition();
             if (geographicMapCellPosition == null) {
                 throw new Exception('Should never be running here');
             }
-            this.pathFindingInfo = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition);
+            this.pathFindingInfo = this.@targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition);
             final PathFindingInfo localPathFindingInfo = ((PathFindingInfo) this.pathFindingInfo);
             //                logUtil.putF("first set: " + pathFindingInfo, this, "getPathsList");
-            this.list = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
+            this.list = this.@targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
             if (this.list !== this.basicArrayListUtil.getImmutableInstance()) {
                 this.END_RUNNABLE.run();
             } else {
@@ -165,9 +165,9 @@ public class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
     private void processSecondRunnable() {
         try {
             //                }
-            final GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
+            final GeographicMapCellPosition geographicMapCellPosition = this.@pathFindingLayer.getCurrentGeographicMapCellPosition();
             final PathFindingInfo localPathFindingInfo = ((PathFindingInfo) this.pathFindingInfo);
-            this.list = this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
+            this.list = this.@targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition, localPathFindingInfo, this.multipassState);
             if (this.list !== this.basicArrayListUtil.getImmutableInstance()) {
                 this.END_RUNNABLE.run();
             }
@@ -182,10 +182,10 @@ public class MultipassWaypointPathRunnable extends WaypointPathRunnableBase {
 
     private void processEndRunnable() {
         try {
-            final WaypointBehaviorBase waypointBehavior = this.pathFindingLayer.getWaypointBehavior();
+            final WaypointBehaviorBase waypointBehavior = this.@pathFindingLayer.getWaypointBehavior();
             //                logUtil.putF("end: " + pathFindingInfo, this, "getPathsList");
             waypointBehavior.setWaypointPathsList(this.list);
-            this.pathFindingLayer.getWaypointRunnableLogHelper().end(this.pathFindingLayer);
+            this.@pathFindingLayer.getWaypointRunnableLogHelper().end(this.@pathFindingLayer);
         } catch (Exception e) {
             final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.@EXCEPTION, this, commonStrings.@RUN, e);

@@ -23,7 +23,7 @@ public class UpgradableWideRTSLayerPaintable extends RTSLayerCompositePaintable 
 
     @Override
     public void paint(Graphics graphics) {
-        graphics.drawString(this.getCost(), this.upgradableRTSLayerHudPaintable.@textX, this.upgradableRTSLayerHudPaintable.@costY, 0);
+        graphics.drawString(this.getCost(), this.@upgradableRTSLayerHudPaintable.@textX, this.@upgradableRTSLayerHudPaintable.@costY, 0);
     }
 
     protected void setCost(String cost) {

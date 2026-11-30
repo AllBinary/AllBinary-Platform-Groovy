@@ -116,7 +116,7 @@ public class BuildingRTSFormInput extends RTSFormInput {
 
     public void buildFromMotionInput(final RTSPlayerLayerInterface rtsPlayerLayerInterface, final AllBinaryLayerManager layerManager, final ABCustomItem item, final int itemIndex) throws Exception {
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(commonStrings.@START, this, 'buildFromMotionInput');
+        this.@logUtil.putF(commonStrings.@START, this, 'buildFromMotionInput');
         if (layerManager == null) {
             throw new RuntimeException();
         }
@@ -135,16 +135,16 @@ public class BuildingRTSFormInput extends RTSFormInput {
                 final GeographicMapCellType geographicMapCellType = geographicMapInterface.getCellTypeAt(geographicMapCellPosition);
                 final RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory) geographicMapInterface.getGeographicMapCellTypeFactory());
                 if (!raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
-                    if (this.newUnconstructedRTSLayerInterfaceArray[itemIndex] === CollidableDestroyableDamageableLayer.getNullInstance()) {
-                        this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, item, geographicMapCellPosition);
+                    if (this.@newUnconstructedRTSLayerInterfaceArray[itemIndex] === CollidableDestroyableDamageableLayer.getNullInstance()) {
+                        this.@newUnconstructedRTSLayerInterfaceArray[itemIndex] = this.getInstance(layerManager, item, geographicMapCellPosition);
                     } else {
-                        final RTSLayer rtsLayer = ((RTSLayer) this.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
+                        final RTSLayer positionedLayer = ((RTSLayer) this.@newUnconstructedRTSLayerInterfaceArray[itemIndex]);
                         //update area and position
                         final GPoint cellPoint = geographicMapCellPosition.getPoint();
-                        rtsLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ());
-                        rtsLayer.@geographicMapCellPositionAreaBase.update(geographicMapInterface);
+                        positionedLayer.setPosition(cellPoint.getX(), cellPoint.getY(), cellPoint.getZ());
+                        positionedLayer.@geographicMapCellPositionAreaBase.update(geographicMapInterface);
                     }
-                    final RTSLayer rtsLayer = ((RTSLayer) this.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
+                    final RTSLayer rtsLayer = ((RTSLayer) this.@newUnconstructedRTSLayerInterfaceArray[itemIndex]);
                     this.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex);
                 } else {
                     rtsPlayerLayerInterface.add(ErrorSound.getInstance());
@@ -167,7 +167,7 @@ public class BuildingRTSFormInput extends RTSFormInput {
     }
 
     protected boolean attemptBuild(final RTSPlayerLayerInterface rtsPlayerLayerInterface, final AllBinaryLayerManager layerManager, final RTSLayer layerInterface, final int itemIndex) throws Exception {
-        this.logUtil.putF(new StringMaker().append('Layer: ').append(StringUtil.getInstance().toString(layerInterface)).toString(), this, 'attemptBuild');
+        this.@logUtil.putF(new StringMaker().append('Layer: ').append(StringUtil.getInstance().toString(layerInterface)).toString(), this, 'attemptBuild');
         final GeographicMapCellPositionAreaBase geographicMapCellPositionArea = layerInterface.@geographicMapCellPositionAreaBase;
         final BasicArrayList occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList();
         //this.logUtil.putF("List: ").append(list, this, "attemptBuild");
@@ -197,10 +197,10 @@ public class BuildingRTSFormInput extends RTSFormInput {
         stringBuffer.appendint(cost);
         stringBuffer.append(' with ');
         stringBuffer.appendint(capital.getTotalMoney());
-        this.logUtil.putF(stringBuffer.toString(), this, 'attemptBuild');
+        this.@logUtil.putF(stringBuffer.toString(), this, 'attemptBuild');
         if (cost <= capital.getTotalMoney()) {
             layerInterface.construct(rtsPlayerLayerInterface);
-            this.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance();
+            this.@newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance();
             capital.removeMoney(cost);
             this.add(rtsPlayerLayerInterface, layerManager, layerInterface);
             return true;
@@ -268,7 +268,7 @@ public class BuildingRTSFormInput extends RTSFormInput {
         stringBuffer.appendint(surroundSize);
         stringBuffer.append(' surroundList: ');
         stringBuffer.append(StringUtil.getInstance().toString(surroundList));
-        this.logUtil.putF(stringBuffer.toString(), this, 'isSurroundingCellsOffMap');
+        this.@logUtil.putF(stringBuffer.toString(), this, 'isSurroundingCellsOffMap');
         boolean isSurroundOffMap = false;
         if (occupySize == 1 && surroundSize != 8) {
             isSurroundOffMap = true;

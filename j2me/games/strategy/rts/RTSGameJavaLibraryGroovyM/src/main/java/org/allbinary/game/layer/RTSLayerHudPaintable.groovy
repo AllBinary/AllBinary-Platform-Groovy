@@ -37,11 +37,11 @@ public class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
-        this.costY1 = (this.y + ((this.weaponProperties.length + 1) * this.fontHeight));
+        this.costY1 = (this.@y + ((this.weaponProperties.length + 1) * this.fontHeight));
         if (!AndroidUtil.isAndroid()) {
             this.costY = this.costY1;
         } else {
-            this.costY = (this.y + ((this.weaponProperties.length + 2) * this.fontHeight));
+            this.costY = (this.@y + ((this.weaponProperties.length + 2) * this.fontHeight));
         }
     }
 
@@ -50,7 +50,7 @@ public class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
         this.setName(this.getRtsLayer().getName());
         final BasicWeaponPart partInterface = ((BasicWeaponPart) this.getRtsLayer().getPartInterfaceArray()[0]);
         this.weaponProperties = partInterface.getWeaponProperties().toStringArray();
-        this.myFontProcessor = this.updateMyFontProcessor;
+        this.@myFontProcessor = this.@updateMyFontProcessor;
     }
 
     @Override
@@ -58,7 +58,7 @@ public class RTSLayerHudPaintable extends SelectionHudPaintable implements Updat
         super.paint(graphics);
         final int size = this.weaponProperties.length;
         for (int index = 0; index < size; index++) {
-            graphics.drawString(this.weaponProperties[index], this.textX, this.y + ((index + 1) * this.fontHeight), 0);
+            graphics.drawString(this.weaponProperties[index], this.@textX, this.@y + ((index + 1) * this.fontHeight), 0);
         }
     }
 

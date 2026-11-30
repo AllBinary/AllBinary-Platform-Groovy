@@ -13,7 +13,7 @@ public class SelectedRTSLayersPlayerUpgradeGameInputProcessor extends SelectedRT
 
     @Override
     public void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) throws Exception {
-        this.selectedRTSLayersPlayerGameInput.upgrade();
+        this.@selectedRTSLayersPlayerGameInput.upgrade();
     }
 
 }

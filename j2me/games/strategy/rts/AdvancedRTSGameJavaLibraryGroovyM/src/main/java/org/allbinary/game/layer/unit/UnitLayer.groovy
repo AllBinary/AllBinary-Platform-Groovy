@@ -202,7 +202,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         this.initResourceAnimation = ((RotationAnimation) resourceAnimationInterfaceFactoryInterface.getInstance(0));
         this.initResourceAnimation.setFrameByDirection(direction);
         this.decalAnimation.setFrameByDirection(direction);
-        this.rotationAnimationInterfaceP = ((RotationAnimation) this.indexedButShouldBeRotationAnimationInterface);
+        this.rotationAnimationInterfaceP = ((RotationAnimation) this.@indexedButShouldBeRotationAnimationInterface);
         this.rotationAnimationInterfaceP.setFrameByDirection(direction);
         this.setMaxLevel(12);
         this.vehicleProperties = vehicleProperties;
@@ -223,8 +223,8 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         final ABHashtable<Object, Object> hashtable = StdUtil.getInstance().createHashtable();
         hashtable.put(this.groupCommonFactory.@ID, this.getGroupInterface());
         hashtable.put(Layer.ID, this);
-        hashtable.put(AllBinaryGameLayerManager.ID, this.allBinaryGameLayerManagerP);
-        this.setWaypointBehavior(new UnitWaypointBehavior2(this, ((AdvancedRTSGameLayer) this.waypointLayerInterfaceFactoryInterface.getNextInstance(hashtable, this.x, this.y, this.z))));
+        hashtable.put(AllBinaryGameLayerManager.ID, this.@allBinaryGameLayerManagerP);
+        this.setWaypointBehavior(new UnitWaypointBehavior2(this, ((AdvancedRTSGameLayer) this.waypointLayerInterfaceFactoryInterface.getNextInstance(hashtable, this.@x, this.@y, this.@z))));
         final Features features = Features.getInstance();
         final WaypointBase waypoint = J2MEUtil.isHTML() ? new MultipassNoCacheWaypoint(this, AttackSound.getInstance()) : new NoCacheWaypoint(this, AttackSound.getInstance());
         this.getWaypointBehavior().setWaypoint(waypoint);
@@ -253,7 +253,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
             this.sensorGeographicMapCellPositionList.clear();
             this.sensorGeographicMapCellPositionList.add(currentGeographicMapCellPosition);
             final int sensorRange = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
-            final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+            final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
             final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
             final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
             final int totalCells = Math.divideExact((Math.divideExact(sensorRange, tiledLayer.getCellHeight())), 2);
@@ -308,15 +308,15 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     protected void setSelected(boolean selected) {
         super.setSelected(selected);
         if (selected) {
-            if (this.debug) {
+            if (this.@debug) {
                 this.rtsLogHelper = RTSLayerSelectedLogHelper.getInstance();
             }
-            this.rtsLayer2LogHelper = RTSLayer2SelectedLogHelper.getInstance();
+            this.@rtsLayer2LogHelper = RTSLayer2SelectedLogHelper.getInstance();
         } else {
-            if (this.debug) {
+            if (this.@debug) {
                 this.rtsLogHelper = RTSLayerLogHelper.getInstance();
             }
-            this.rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance();
+            this.@rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance();
         }
     }
 
@@ -359,7 +359,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                 layerInterface.onMovementFound(this.getTrackingEvent());
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'onMovement', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'onMovement', e);
         }
     }
 
@@ -378,19 +378,19 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         final BasicWeaponPart basicWeaponPart = ((BasicWeaponPart) this.getPartInterfaceArray()[0]);
         final WeaponProperties weaponProperties = basicWeaponPart.getWeaponProperties();
         this.weaponRange = weaponProperties.getRange();
-        this.initRangeAnimation = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory.@GREEN);
+        this.@initRangeAnimation = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory.@GREEN);
         final int sensorRange = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
-        this.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory.@RED);
+        this.@initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory.@RED);
         this.getUnitWaypointBehavior().initRange(this.weaponRange);
-        this.fireTimeHelper.@delay = (((int) weaponProperties.getReloadTime()));
+        this.@fireTimeHelper.@delay = (((int) weaponProperties.getReloadTime()));
     }
 
     @Override
     public void processBuiltTick(final AllBinaryLayerManager allBinaryLayerManager) throws Exception {
         if (!this.getHealthInterface().isAlive()) {
             if (this.isReadyForExplosion()) {
-                final int currentFrame = this.destroyAnimationInterface.getFrame();
-                final int size = this.destroyAnimationInterface.getSize() - 1;
+                final int currentFrame = this.@destroyAnimationInterface.getFrame();
+                final int size = this.@destroyAnimationInterface.getSize() - 1;
                 // this.logUtil.putF("Explosion - Processing: " + currentFrame + "==" + size, this, "processTick");
                 if (currentFrame == size) {
                     // this.logUtil.putF("Explosion - End", this, "processTick");
@@ -399,15 +399,15 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                     }
                 } else {
                     // show next frame in explosion
-                    this.destroyAnimationInterface.nextFrame();
+                    this.@destroyAnimationInterface.nextFrame();
                 }
             } else {
                 // this.logUtil.putF("Explosion - Begin", this, "processTick");
-                this.setAnimationInterface(this.destroyAnimationInterface);
+                this.setAnimationInterface(this.@destroyAnimationInterface);
                 // this.getVehicleProperties().getVelocityProperties().zero();
                 SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance());
-                this.shakeListener.onSmallShakeEvent();
-                this.vibration.vibrate(this.duration, 0, 0);
+                this.@shakeListener.onSmallShakeEvent();
+                this.@vibration.vibrate(this.@duration, 0, 0);
                 // this.delayMovementTimeHelper.setStartTime();
                 this.setReadyForExplosion(true);
             }
@@ -421,14 +421,14 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     @Override
     public void teleportTo(final GeographicMapCellPosition geographicMapCellPosition) {
         final GPoint point = geographicMapCellPosition.getMidPoint();
-        this.setPosition(point.getX() - this.getHalfWidth(), point.getY() - this.getHalfHeight(), this.z);
+        this.setPosition(point.getX() - this.getHalfWidth(), point.getY() - this.getHalfHeight(), this.@z);
     }
 
     @Override
     public GeographicMapCellPosition getCurrentGeographicMapCellPosition() throws Exception {
-        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+        final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
         final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
-        final GeographicMapCellPosition geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(this.x + this.getHalfWidth(), this.y + this.getHalfHeight());
+        final GeographicMapCellPosition geographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(this.@x + this.getHalfWidth(), this.@y + this.getHalfHeight());
         //This should never happen remove when bug is found
         final RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) geographicMapInterface);
         if (!raceTrackGeographicMap.isValid(geographicMapCellPosition)) {
@@ -440,7 +440,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     @Override
     public void fire(final AllBinaryLayerManager layerManager, final GameKeyEvent gameKeyEvent) throws Exception {
         //this.logUtil.putF("fireAll", this, "fire");
-        if (this.fireTimeHelper.isTimeTNT()) {
+        if (this.@fireTimeHelper.isTimeTNT()) {
             //this.logUtil.putF("fire", this, gameInputStrings.PROCESS_INPUT);
             this.fireAll(layerManager);
         } else {
@@ -482,12 +482,12 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     @Override
     public void initInputProcessors() {
-        this.inputProcessorArray[Canvas.RIGHT] = new SpecialRightGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.LEFT] = new SpecialLeftGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.KEY_NUM0] = new SpecialFireGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.KEY_POUND] = this.inputProcessorArray[Canvas.KEY_NUM0];
-        this.inputProcessorArray[Canvas.DOWN] = new SpecialDownGameInputProcessor(this);
-        this.inputProcessorArray[Canvas.UP] = new SpecialUpGameInputProcessor(this);
+        this.@inputProcessorArray[Canvas.RIGHT] = new SpecialRightGameInputProcessor(this);
+        this.@inputProcessorArray[Canvas.LEFT] = new SpecialLeftGameInputProcessor(this);
+        this.@inputProcessorArray[Canvas.KEY_NUM0] = new SpecialFireGameInputProcessor(this);
+        this.@inputProcessorArray[Canvas.KEY_POUND] = this.@inputProcessorArray[Canvas.KEY_NUM0];
+        this.@inputProcessorArray[Canvas.DOWN] = new SpecialDownGameInputProcessor(this);
+        this.@inputProcessorArray[Canvas.UP] = new SpecialUpGameInputProcessor(this);
         super.initInputProcessors();
     }
 
@@ -498,7 +498,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         for (int index = 0; index < size; index++) {
             Object anyType = list.get(index);
             int key = GameKeyEventUtil.getKey(anyType);
-            this.inputProcessorArray[key].processEvent(layerManager, GameKeyEvent.NONE);
+            this.@inputProcessorArray[key].processEvent(layerManager, GameKeyEvent.NONE);
         }
         list.clear();
         this.groundFriction();
@@ -511,8 +511,8 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     protected void fireAll(final AllBinaryLayerManager layerManager) throws Exception {
         final AngleInfo angleInfo = this.rotationAnimationInterfaceP.getAngleInfoP();
-        final int angle = ((int) (angleInfo.getAngle() + this.slightAngle));
-        this.hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(((int) AngleFactory.getInstance().getAt(angle).getValue())));
+        final int angle = ((int) (angleInfo.getAngle() + this.@slightAngle));
+        this.@hashtable.put(SmallIntegerSingletonFactory.getInstance().getAt(1), SmallIntegerSingletonFactory.getInstance().getAt(((int) AngleFactory.getInstance().getAt(angle).getValue())));
         final SalvoInterface salvoInterface = ((SalvoInterface) this.getPartInterfaceArray()[0]);
         salvoInterface.process(layerManager, ((short) angle), ((short) 90));
     }
@@ -537,7 +537,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     @Override
     public void trackTo(final String reason) throws Exception {
-        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.waypointBehaviorBase);
+        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.@waypointBehaviorBase);
         final GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         final GPoint point = nextUnvisitedPathGeographicMapCellPosition.getMidPoint();
         final int dx = (this.getXP() + this.getHalfWidth()) - point.getX();
@@ -556,7 +556,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     private boolean turnTo(final int dx, final int dy, int targetAngle) throws Exception {
         // int angleOfTarget = NoDecimalTrigTable.antiTan(dx, dy);
-        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.waypointBehaviorBase);
+        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.@waypointBehaviorBase);
         final GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         boolean evading = false;
         // Run until out of sensor range
@@ -628,7 +628,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     }
 
     private void handleDeltalX(final int dx, final int dy) {
-        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.waypointBehaviorBase);
+        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.@waypointBehaviorBase);
         final GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         if (dx > 0) {
             this.movementAngle = this.angleFactory.@LEFT;
@@ -641,7 +641,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     }
 
     private void handleDeltalY(final int dx, final int dy) {
-        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.waypointBehaviorBase);
+        final WaypointBehaviorBase waypointBehaviorBase = ((WaypointBehaviorBase) this.@waypointBehaviorBase);
         final GeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition = waypointBehaviorBase.getNextUnvisitedPathGeographicMapCellPosition();
         if (dy > 0) {
             this.movementAngle = this.angleFactory.@UP;
@@ -678,15 +678,15 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
         final GameKeyEventFactory gameKeyEventFactory = GameKeyEventFactory.getInstance();
         // Move if going to waypoint, evading, or towards target
         if (this.getUnitWaypointBehavior().needToMove()) {
-            this.rtsLayer2LogHelper.steeringUp(this);
-            if (this.showMoreCaptionStates && !this.captionAnimationHelper.isShowing()) {
+            this.@rtsLayer2LogHelper.steeringUp(this);
+            if (this.@showMoreCaptionStates && !this.captionAnimationHelper.isShowing()) {
                 this.captionAnimationHelper.update(UnitLayer.MOVE, this.basicColorFactory.@GREEN);
             }
             this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.UP));
         } else {
             this.captionAnimationHelper.update(CommonPhoneStrings.getInstance().@FIRE, this.basicColorFactory.@RED);
             // int anotherTargetDistance = DistanceUtil.getDistance(this, this.currentTargetLayerInterface);
-            this.rtsLayer2LogHelper.steeringFireOrStop(this);
+            this.@rtsLayer2LogHelper.steeringFireOrStop(this);
             // this.currentTargetDistance + ">=" + this.longWeaponRange, // this, "processTargeting");
             this.allStop();
             this.getGameKeyEventList().add(gameKeyEventFactory.getInstanceForKey(this, Canvas.KEY_NUM0));
@@ -703,7 +703,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
             this.getUnitWaypointBehavior().move();
             if (velocityXScaled != 0L || velocityYScaled != 0L) {
                 this.getUnitWaypointBehavior().setMoving(true);
-                final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.allBinaryGameLayerManagerP);
+                final GeographicMapCompositeInterface geographicMapCompositeInterface = ((GeographicMapCompositeInterface) this.@allBinaryGameLayerManagerP);
                 final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0];
                 this.layerPartialCellPositionsUtil.getAllDXY(geographicMapInterface, this, ((int) velocityXScaled), ((int) velocityYScaled), UnitLayer.getPartialpositionlist());
                 //is building in path
@@ -711,11 +711,11 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                 if (cellPosition === this.cellPositionFactory.@NONE) {
                     final AllBinaryTiledLayer tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
                     final TiledLayerUtil tiledLayerUtil = TiledLayerUtil.getInstance();
-                    int x = this.x + ((int) velocityXScaled);
-                    int y = this.y + ((int) velocityYScaled);
+                    int x = this.@x + ((int) velocityXScaled);
+                    int y = this.@y + ((int) velocityYScaled);
                     x = tiledLayerUtil.keepOnMapX(tiledLayer, x, this.getWidth());
                     y = tiledLayerUtil.keepOnMapY(tiledLayer, y, this.getHeight());
-                    this.setPosition(x, y, this.z);
+                    this.setPosition(x, y, this.@z);
                 } else {
                     final AllBinaryLayer allbinaryLayer = DropCellPositionHistory.getInstance().getLayerInterface(cellPosition);
                     this.getUnitWaypointBehavior().setMovingFromStopped(false);
@@ -732,7 +732,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                 SecondaryPlayerQueueFactory.getInstance().add(this.moveSoundInterface);
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'move', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'move', e);
         }
     }
 
@@ -752,8 +752,8 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
             int viewX = viewPosition.getX();
             int viewY = viewPosition.getY();
             this.decalAnimation.paintXY(graphics, viewX, viewY);
-            this.rangeAnimation.paintXY(graphics, viewX, viewY);
-            this.sensorRangeAnimation.paintXY(graphics, viewX, viewY);
+            this.@rangeAnimation.paintXY(graphics, viewX, viewY);
+            this.@sensorRangeAnimation.paintXY(graphics, viewX, viewY);
             this.damageFloatersPaintableInterface.paint(graphics);
             this.healthBar.paint(graphics);
             this.captionAnimationHelper.paintXY(graphics, viewX, viewY);
@@ -789,7 +789,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
 
     @Override
     public void setDestroyed(final boolean destroyed) throws Exception {
-        this.logUtil.putF(this.commonStrings.@START, this, 'setDestroyed');
+        this.@logUtil.putF(this.@commonStrings.@START, this, 'setDestroyed');
         super.setDestroyed(destroyed);
         if (this.isDestroyed()) {
             WaypointEventHandlerFactory.getInstance(this.getGroupInterface()[0]).removeListener(this.getUnitWaypointBehavior());
@@ -800,14 +800,14 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
                 if (damage > 10) {
                     SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance());
                     if (damage < 100) {
-                        this.shakeListener.onSmallShakeEvent();
-                        this.vibration.vibrate(this.duration, 0, 0);
+                        this.@shakeListener.onSmallShakeEvent();
+                        this.@vibration.vibrate(this.@duration, 0, 0);
                     } else if (damage < 1000) {
-                        this.shakeListener.onMediumShakeEvent();
-                        this.vibration.vibrate(this.duration * 2, 0, 0);
+                        this.@shakeListener.onMediumShakeEvent();
+                        this.@vibration.vibrate(this.@duration * 2, 0, 0);
                     } else if (damage < 3000) {
-                        this.shakeListener.onLargeShakeEvent();
-                        this.vibration.vibrate(this.duration * 4, 0, 0);
+                        this.@shakeListener.onLargeShakeEvent();
+                        this.@vibration.vibrate(this.@duration * 4, 0, 0);
                     }
                 }
             }
@@ -855,7 +855,7 @@ public class UnitLayer extends AdvancedRTSGameLayer implements BuildingEventList
     @Override
     public SelectionHudPaintable createHudPaintable() {
         final RTSLayerHudPaintable rtsLayerHudPaintable = RTSLayerHudPaintable.getInstance();
-        rtsLayerHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor());
+        rtsLayerHudPaintable.setBasicColorP(this.@allBinaryGameLayerManagerP.getForegroundBasicColor());
         rtsLayerHudPaintable.setRtsLayer(this);
         return rtsLayerHudPaintable;
     }

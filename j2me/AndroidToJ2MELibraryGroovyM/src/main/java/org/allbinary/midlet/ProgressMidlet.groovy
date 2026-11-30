@@ -33,11 +33,11 @@ public class ProgressMidlet extends AllBinaryMidlet {
             final Runnable runnable = new ExitRunnable(this, processor, isProgress);
             primaryThreadPool.runTask(runnable);
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'exit', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'exit', e);
             try {
                 processor.process();
             } catch (Exception e2) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'exit', e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'exit', e);
             }
         }
     }

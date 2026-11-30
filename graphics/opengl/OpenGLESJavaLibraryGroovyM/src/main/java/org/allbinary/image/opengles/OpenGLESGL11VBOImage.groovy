@@ -47,7 +47,7 @@ public class OpenGLESGL11VBOImage extends OpenGLESImage {
         final GL10 gl10 = ((GL10) gl);
         if (super.initTexture(gl10)) {
             //}
-            this.textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true);
+            this.@textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true);
             gl10.glDisable(GL10.GL_TEXTURE_2D);
             OpenGLLogUtil.getInstance().logError(gl10, this);
         }
@@ -85,7 +85,7 @@ public class OpenGLESGL11VBOImage extends OpenGLESImage {
         gl.glVertexPointer(3, GL10.GL_FLOAT, 0, this.regionRectangleVertexFloatBuffer);
         gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
         gl.glEnable(GL10.GL_TEXTURE_2D);
-        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.@textureID);
+        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.@openGLESImageProperties.@textureID);
         gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
         this.glUtil.position(this.regionTextureVertexFloatBuffer, 0);
         gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, this.regionTextureVertexFloatBuffer);
@@ -112,7 +112,7 @@ public class OpenGLESGL11VBOImage extends OpenGLESImage {
         gl.glVertexPointer(3, GL10.GL_FLOAT, 0, this.regionRectangleVertexFloatBuffer);
         gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
         gl.glEnable(GL10.GL_TEXTURE_2D);
-        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.openGLESImageProperties.@textureID);
+        gl.glBindTexture(GL10.GL_TEXTURE_2D, this.@openGLESImageProperties.@textureID);
         gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
         this.glUtil.position(this.textureVertexFloatBuffer, 0);
         gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, this.textureVertexFloatBuffer);

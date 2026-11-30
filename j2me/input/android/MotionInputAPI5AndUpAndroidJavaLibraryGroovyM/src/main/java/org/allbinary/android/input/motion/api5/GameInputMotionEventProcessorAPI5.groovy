@@ -101,7 +101,7 @@ public class GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventP
                 }
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@PROCESS, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@PROCESS, e);
         }
     }
 

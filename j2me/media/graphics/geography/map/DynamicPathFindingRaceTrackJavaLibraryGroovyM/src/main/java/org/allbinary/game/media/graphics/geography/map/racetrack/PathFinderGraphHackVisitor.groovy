@@ -33,8 +33,8 @@ public class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor
     }
 
     private void fixStart(SimpleWeightedGraph<CellPosition, DefaultWeightedEdge> graph, BasicArrayList startPathFindingNodeList) throws Exception {
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
-        AllBinaryTiledLayer tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
+        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.@geographicMapInterface.getGeographicMapCellPositionFactory();
+        AllBinaryTiledLayer tiledLayer = this.@geographicMapInterface.getAllBinaryTiledLayer();
         for (int index = startPathFindingNodeList.size() - 1; index >= 0; index--) {
             PathFindingNode startPathFindingNode = ((PathFindingNode) startPathFindingNodeList.get(index));
             GeographicMapCellPosition geographicMapCellPosition = startPathFindingNode.@geographicMapCellPosition;
@@ -51,8 +51,8 @@ public class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor
     }
 
     private void fixEnd(SimpleWeightedGraph<CellPosition, DefaultWeightedEdge> graph, BasicArrayList endPathFindingNodeList) throws Exception {
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
-        AllBinaryTiledLayer tiledLayer = this.geographicMapInterface.getAllBinaryTiledLayer();
+        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.@geographicMapInterface.getGeographicMapCellPositionFactory();
+        AllBinaryTiledLayer tiledLayer = this.@geographicMapInterface.getAllBinaryTiledLayer();
         for (int index = endPathFindingNodeList.size() - 1; index >= 0; index--) {
             PathFindingNode endPathFindingNode = ((PathFindingNode) endPathFindingNodeList.get(index));
             GeographicMapCellPosition geographicMapCellPosition = endPathFindingNode.@geographicMapCellPosition;
@@ -69,8 +69,8 @@ public class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor
     }
 
     private void fixOverPassEdges(SimpleWeightedGraph<CellPosition, DefaultWeightedEdge> graph) throws Exception {
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
-        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) this.geographicMapInterface);
+        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.@geographicMapInterface.getGeographicMapCellPositionFactory();
+        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) this.@geographicMapInterface);
         //Add Over Passes
         CellPosition[] CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
         for (int index = CellPositionArray.length - 1; index >= 0; index--) {
@@ -106,8 +106,8 @@ public class PathFinderGraphHackVisitor<V, E> extends BasePathFinderGraphVisitor
 
     //Fix Over pass Hack
     private void removeOverPassEdges(BasicArrayList pathList) throws Exception {
-        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.geographicMapInterface.getGeographicMapCellPositionFactory();
-        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) this.geographicMapInterface);
+        BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.@geographicMapInterface.getGeographicMapCellPositionFactory();
+        RaceTrackGeographicMap raceTrackGeographicMap = ((RaceTrackGeographicMap) this.@geographicMapInterface);
         CellPosition[] CellPositionArray = raceTrackGeographicMap.getRaceTrackData().getOverPassGeographicMapCellPositionArray();
         for (int index = CellPositionArray.length - 1; index >= 0; index--) {
             CellPosition overPassGeographicMapCellPosition = CellPositionArray[index];

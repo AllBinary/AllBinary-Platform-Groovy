@@ -13,9 +13,9 @@ public class NormalRaceTrackGeographicMapCellTypeFactory extends RaceTrackGeogra
     }
 
     private NormalRaceTrackGeographicMapCellTypeFactory() {
-        this.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().@EMPTY_CELL_TYPE;
-        this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
-        this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
+        this.@EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance().@EMPTY_CELL_TYPE;
+        this.@EASY_CELL_TYPE = this.@EMPTY_CELL_TYPE;
+        this.@FINISH_LINE_ROAD_CELL_TYPE = this.@DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
     }
 
 }

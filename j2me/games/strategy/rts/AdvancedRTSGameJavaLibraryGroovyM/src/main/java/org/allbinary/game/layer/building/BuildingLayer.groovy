@@ -123,7 +123,7 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
                 layerInterface.onMovementFound(this.trackingEvent);
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, 'onMovement', e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, 'onMovement', e);
         }
     }
 
@@ -132,13 +132,13 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     @Override
     public void processBuiltTick(AllBinaryLayerManager allBinaryLayerManager) throws Exception {
         if (this.getHealthInterface().isDamaged()) {
-            this.setAnimationInterface(this.destroyAnimationInterface);
+            this.setAnimationInterface(this.@destroyAnimationInterface);
         }
         /*         else         {             this.setAnimationInterface(this.indexedAnimationInterface);         }         */
         if (!this.getHealthInterface().isAlive()) {
             if (this.isReadyForExplosion()) {
-                final int currentFrame = this.destroyAnimationInterface.getFrame();
-                final int size = this.destroyAnimationInterface.getSize() - 1;
+                final int currentFrame = this.@destroyAnimationInterface.getFrame();
+                final int size = this.@destroyAnimationInterface.getSize() - 1;
                 //this.logUtil.putF("Explosion - Processing: " + currentFrame + "==" + size, this, "processTick");
                 if (currentFrame == size && !this.timeDelayHelper.isTimeTNT()) {
                     //this.logUtil.putF("Explosion - End", this, "processTick");
@@ -147,22 +147,22 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
                     }
                 } else {
                     // show next frame in explosion
-                    this.destroyAnimationInterface.nextFrame();
+                    this.@destroyAnimationInterface.nextFrame();
                 }
             } else {
                 // this.logUtil.putF("Explosion - Begin", // this, "processTick");
-                this.setAnimationInterface(this.destroyAnimationInterface);
+                this.setAnimationInterface(this.@destroyAnimationInterface);
                 //this.getVehicleProperties().getVelocityProperties().zero();
                 SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance());
-                this.shakeListener.onSmallShakeEvent();
-                this.vibration.vibrate(this.duration, 0, 0);
+                this.@shakeListener.onSmallShakeEvent();
+                this.@vibration.vibrate(this.@duration, 0, 0);
                 this.timeDelayHelper.setStartTimeTNT();
                 this.setReadyForExplosion(true);
             }
         } else {
             super.processBuiltTick(allBinaryLayerManager);
         }
-        this.indexedButShouldBeRotationAnimationInterface.nextFrame();
+        this.@indexedButShouldBeRotationAnimationInterface.nextFrame();
     }
 
     private final int calculateEfficiency() {
@@ -178,7 +178,7 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     @Override
     public int getDowngradeCost() {
         final long downgradeCost = RTSLayerUtil.getInstance().getCostExponential(((long) ((this.getLevel() - 1) * this.getBuildingLevelCost())));
-        this.logUtil.putF('Cost: ' + downgradeCost, this, 'getDowngradeCost');
+        this.@logUtil.putF('Cost: ' + downgradeCost, this, 'getDowngradeCost');
         return Math.divideExact(((int) downgradeCost) * 9, 10);
     }
 
@@ -236,8 +236,8 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     }
 
     private void generateMoveOutOfBuildAreaPaths() throws Exception {
-        final BasicArrayList occupyList = this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
-        final BasicArrayList surroundList = this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
+        final BasicArrayList occupyList = this.@geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
+        final BasicArrayList surroundList = this.@geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
         final Direction NO_DIRECTION = DirectionFactory.getInstance().@NO_DIRECTION;
         //}
         final GeographicMapDirectionUtil geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance();
@@ -270,7 +270,7 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
 
     @Override
     public BasicArrayList getEndGeographicMapCellPositionList() {
-        return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
+        return this.@geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
     }
 
     @Override
@@ -303,7 +303,7 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     }
 
     public void addVisibility() {
-        final GeographicMapCellPositionAreaBase geographicMapCellPositionArea = this.geographicMapCellPositionAreaBase;
+        final GeographicMapCellPositionAreaBase geographicMapCellPositionArea = this.@geographicMapCellPositionAreaBase;
         final BasicArrayList occupyList = geographicMapCellPositionArea.getOccupyingGeographicMapCellPositionList();
         VisibleCellPositionsSingleton.getInstance().addStationaryCellPositions(occupyList);
         final BasicArrayList surroundList = geographicMapCellPositionArea.getSurroundingGeographicMapCellPositionList();
@@ -311,9 +311,9 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     }
 
     public void removeVisibility() {
-        final BasicArrayList occupyList = this.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
+        final BasicArrayList occupyList = this.@geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList();
         VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(occupyList);
-        final BasicArrayList surroundList = this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
+        final BasicArrayList surroundList = this.@geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList();
         VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(surroundList);
     }
 
@@ -331,14 +331,14 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
                 if (damage > 10) {
                     SecondaryPlayerQueueFactory.getInstance().add(ExplosionBasicSound.getInstance());
                     if (damage < 100) {
-                        this.shakeListener.onSmallShakeEvent();
-                        this.vibration.vibrate(this.duration, 0, 0);
+                        this.@shakeListener.onSmallShakeEvent();
+                        this.@vibration.vibrate(this.@duration, 0, 0);
                     } else if (damage < 1000) {
-                        this.shakeListener.onMediumShakeEvent();
-                        this.vibration.vibrate(this.duration * 2, 0, 0);
+                        this.@shakeListener.onMediumShakeEvent();
+                        this.@vibration.vibrate(this.@duration * 2, 0, 0);
                     } else if (damage < 3000) {
-                        this.shakeListener.onLargeShakeEvent();
-                        this.vibration.vibrate(this.duration * 4, 0, 0);
+                        this.@shakeListener.onLargeShakeEvent();
+                        this.@vibration.vibrate(this.@duration * 4, 0, 0);
                     }
                 }
             }
@@ -349,7 +349,7 @@ public class BuildingLayer extends AdvancedRTSGameLayer implements RotationAnima
     @Override
     public SelectionHudPaintable createHudPaintable() {
         final BuildingInfoHudPaintable buildingInfoHudPaintable = BuildingInfoHudPaintable.getInstance();
-        buildingInfoHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor());
+        buildingInfoHudPaintable.setBasicColorP(this.@allBinaryGameLayerManagerP.getForegroundBasicColor());
         buildingInfoHudPaintable.setRtsLayer(this);
         return buildingInfoHudPaintable;
     }

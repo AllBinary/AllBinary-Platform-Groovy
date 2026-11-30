@@ -50,19 +50,19 @@ public class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
     private GeographicMapCellPosition getFirstNonRoadAdjacentCellPosition(final int column, final int row) throws Exception {
         GeographicMapCellPosition nonRoadGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         //tiledLayer.getRows()
-        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.raceTrackGeographicMap.getGeographicMapCellPositionFactory();
+        final BasicGeographicMapCellPositionFactory geographicMapCellPositionFactory = this.@raceTrackGeographicMap.getGeographicMapCellPositionFactory();
         this.surroundingCellPositions[0] = geographicMapCellPositionFactory.getAt(column, row - 1);
         this.surroundingCellPositions[1] = geographicMapCellPositionFactory.getAt(column, row + 1);
         this.surroundingCellPositions[2] = geographicMapCellPositionFactory.getAt(column - 1, row);
         this.surroundingCellPositions[3] = geographicMapCellPositionFactory.getAt(column + 1, row);
         /*         this.surroundingCellPositions[0] =         geographicMapCellPositionFactory.getInstance(column - 1, row - 1);         this.surroundingCellPositions[1] =         geographicMapCellPositionFactory.getInstance(column, row - 1);         this.surroundingCellPositions[2] =         geographicMapCellPositionFactory.getInstance(column + 1, row - 1);         this.surroundingCellPositions[3] =         geographicMapCellPositionFactory.getInstance(column - 1, row);         this.surroundingCellPositions[4] =         geographicMapCellPositionFactory.getInstance(column + 1, row);         this.surroundingCellPositions[5] =         geographicMapCellPositionFactory.getInstance(column - 1, row + 1);         this.surroundingCellPositions[6] =         geographicMapCellPositionFactory.getInstance(column, row + 1);         this.surroundingCellPositions[7] =         geographicMapCellPositionFactory.getInstance(column + 1, row + 1);          */
-        final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap) this.raceTrackGeographicMap);
+        final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap) this.@raceTrackGeographicMap);
         final RaceTrackGeographicMapCellTypeFactory raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory) baseRaceTrackGeographicMap.getGeographicMapCellTypeFactory());
         GeographicMapCellPosition geographicMapCellPosition;
         RaceTrackGeographicMapCellType raceTrackGeographicMapCellType;
         for (int index = this.surroundingCellPositions.length; --index >= 0; ) {
             geographicMapCellPosition = this.surroundingCellPositions[index];
-            raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType) this.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition));
+            raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType) this.@raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition));
             if (!raceTrackGeographicMapCellTypeFactory.isPath(raceTrackGeographicMapCellType)) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition;
                 break;
@@ -84,7 +84,7 @@ public class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
 
     @Override
     protected void drop(final AllBinaryLayerManager allBinaryLayerManager, final int index) throws Exception {
-        final GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) this.list.get(index));
+        final GeographicMapCellPosition geographicMapCellPosition = ((GeographicMapCellPosition) this.@list.get(index));
         //LogUtil.put(, this, this.commonStrings.DROP));
         final GeographicMapCellPosition randomGeographicMapCellPosition = this.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition.getColumn(), geographicMapCellPosition.getRow());
         if (randomGeographicMapCellPosition == null) {
@@ -106,7 +106,7 @@ public class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
             final int z = point.getZ();
             //this.logUtil.putF("Dropping: " + randomGeographicMapCellPosition.toString() + " = " + randomGeographicMapCellPosition.getPoint(), this, this.commonStrings.DROP);
             final AllBinaryLayer layerInterface = RaceTrackAdjacentDropLayerFactory.getInstance().getRandomInstance().getNextInstance(hashtable, x, y, z);
-            final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap) this.raceTrackGeographicMap);
+            final BaseRaceTrackGeographicMap baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap) this.@raceTrackGeographicMap);
             final BasicArrayList list = this.layerCoveringCellPositionsUtil.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, new BasicArrayListD());
             if (dropCellPositionHistory.anyCellPositionWithDrop(list)) {
                 //PreLogUtil.put("Already Has A Drop", this, this.commonStrings.DROP);
@@ -114,8 +114,8 @@ public class RaceTrackAdjacentDropCellPositionGenerator extends RaceTrackDropCel
             }
             GeographicMapCellType geographicMapCellType;
             for (int index2 = list.size(); --index2 >= 0; ) {
-                geographicMapCellType = this.raceTrackGeographicMap.getCellTypeAt(((GeographicMapCellPosition) list.get(index2)));
-                if (this.raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
+                geographicMapCellType = this.@raceTrackGeographicMap.getCellTypeAt(((GeographicMapCellPosition) list.get(index2)));
+                if (this.@raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType)) {
                     //PreLogUtil.put("Can't Drop On a Road", this, this.commonStrings.DROP);
                     return;
                 }

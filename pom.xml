@@ -32,6 +32,10 @@
 
         <!--
         -->
+        <!-- Groovy microemulator 2.0.4 artifacts (microemu-midp-for-polyglotGroovy ...) like C#, Lua, Python and Kotlin -->
+        <module>../working_thirdpartygroovy/embedded/j2me/microemulator/2_0_4/microemu-cldcGroovy</module>
+        <module>../working_thirdpartygroovy/embedded/j2me/microemulator/2_0_4/microemu-midpGroovy</module>
+        <module>../working_thirdpartygroovy/embedded/j2me/microemulator/2_0_4/microemu-extensions/microemu-jsr-135Groovy</module>
         <module>./j2me/AllBinaryBaseLibraryPOGroovyM</module>
         <module>./j2me/AllBinaryJ2MELibraryGroovyP</module>
         <module>./AllBinaryPersistenceLibraryGroovyP</module>

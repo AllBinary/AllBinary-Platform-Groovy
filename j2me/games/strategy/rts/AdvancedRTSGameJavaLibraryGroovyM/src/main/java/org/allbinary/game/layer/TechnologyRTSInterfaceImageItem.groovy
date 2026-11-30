@@ -64,10 +64,10 @@ public class TechnologyRTSInterfaceImageItem extends ABCustomImageItem implement
         if (image !== NullImage.NULL_IMAGE) {
             imageHeight = image.getHeight();
         }
-        this.adjustedCostLabelY = -this.yOffset + imageHeight - (3 * fontHeight);
-        this.adjustedCostY = -this.yOffset + imageHeight - (2 * fontHeight);
+        this.adjustedCostLabelY = -this.@yOffset + imageHeight - (3 * fontHeight);
+        this.adjustedCostY = -this.@yOffset + imageHeight - (2 * fontHeight);
         this.adjustedCostX = 2 + (this.DOLLAR.length() * (fontHeight - 1));
-        this.adjustedLevelY = -this.yOffset + imageHeight - fontHeight;
+        this.adjustedLevelY = -this.@yOffset + imageHeight - fontHeight;
         this.adjustedLevelX = 2 + (this.LEVEL.length() * (fontHeight - 1));
         this.myFontProcessor = MyFontProcessor.getInstance();
     }

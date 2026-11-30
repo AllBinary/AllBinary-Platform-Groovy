@@ -14,13 +14,13 @@ public class NoBuildingSelectedTouchButtonsBuilder extends BaseTouchInput {
     @Override
     public BasicArrayList getList() {
         try {
-            this.logUtil.putF(this.commonStrings.@START, this, this.commonStrings.@CONSTRUCTOR);
+            this.logUtil.putF(this.@commonStrings.@START, this, this.@commonStrings.@CONSTRUCTOR);
             final BasicArrayList list = new BasicArrayListD();
             list.addAllList(new BasicTouchButtonsBuilder().getList());
             list.addAllList(new BuildingScrollTouchButtonsBuilder().getList());
             return list;
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@CONSTRUCTOR, e);
+            this.logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@CONSTRUCTOR, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }
     }

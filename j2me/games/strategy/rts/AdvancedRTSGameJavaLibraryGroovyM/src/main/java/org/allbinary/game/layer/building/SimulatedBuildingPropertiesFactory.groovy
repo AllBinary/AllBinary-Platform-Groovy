@@ -28,7 +28,7 @@ public class SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactor
     @Override
     public DamageFloaters getDamageFloaters(final BuildingLayer buildingLayer) {
         final DamageFloaters damageFloaters = DamageFloaters.getInstance();
-        this.damageFloatersPaintableInterface = damageFloaters;
+        this.@damageFloatersPaintableInterface = damageFloaters;
         return damageFloaters;
     }
 

@@ -42,13 +42,13 @@ public class VelocityWidget extends BasicHud {
         this.maxVelocity = powerOfTenVelocity;
         this.velocity = 0;
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(powerOfTenVelocity);
-        this.updateMaxHeight = 14;
+        this.@updateMaxHeight = 14;
     }
 
     @Override
     public void updateMeasurement(final Graphics graphics) {
         final Font font = graphics.getFont();
-        this.updateMaxWidth = font.getSize() * (5 + MathUtil.getInstance().getTotalDigits(this.powerOfTenVelocity) + 1);
+        this.@updateMaxWidth = font.getSize() * (5 + MathUtil.getInstance().getTotalDigits(this.powerOfTenVelocity) + 1);
         super.updateMeasurement(graphics);
         this.offset = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2);
         this.offset2 = this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2);
@@ -77,7 +77,7 @@ public class VelocityWidget extends BasicHud {
             } else {
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits();
             }
-            this.myFontProcessor = this.updateMyFontProcessor;
+            this.@myFontProcessor = this.@updateMyFontProcessor;
         }
     }
 

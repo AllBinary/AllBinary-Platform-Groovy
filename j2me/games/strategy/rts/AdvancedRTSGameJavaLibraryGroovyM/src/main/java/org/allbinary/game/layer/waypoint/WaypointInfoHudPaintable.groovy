@@ -21,14 +21,14 @@ public class WaypointInfoHudPaintable extends SelectionHudPaintable {
 
     //protected
     public WaypointInfoHudPaintable() {
-        this.keyvalueDrawString = new KeyValueDrawString('Owner: ', this.textX);
+        this.keyvalueDrawString = new KeyValueDrawString('Owner: ', this.@textX);
     }
 
     @Override
     public void updateMeasurement(final Graphics graphics) {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
-        this.textLine2Y = (this.y + font.getHeight());
+        this.textLine2Y = (this.@y + font.getHeight());
     }
 
     @Override
@@ -52,7 +52,7 @@ public class WaypointInfoHudPaintable extends SelectionHudPaintable {
     public void paint(Graphics graphics) {
         super.paint(graphics);
         this.keyvalueDrawString.paint(graphics, this.textLine2Y);
-        this.getAnimationInterface().paintXY(graphics, this.imageX, this.y);
+        this.getAnimationInterface().paintXY(graphics, this.@imageX, this.@y);
     }
 
 }

@@ -13,7 +13,7 @@ public class SelectedRTSLayersPlayerDowngradeGameInputProcessor extends Selected
 
     @Override
     public void processEvent(AllBinaryLayerManager allbinaryLayerManager, GameKeyEvent gameKeyEvent) throws Exception {
-        this.selectedRTSLayersPlayerGameInput.downgrade();
+        this.@selectedRTSLayersPlayerGameInput.downgrade();
     }
 
 }

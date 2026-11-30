@@ -17,8 +17,8 @@ public class CachingGeographicMapCellPositionFactory extends BasicGeographicMapC
         final String cellPositionKey = CellPosition.toStringColRow(i_column, i_row);
         Object cellPositionCanBeNull = hashtable.get(cellPositionKey);
         if (cellPositionCanBeNull == null) {
-            cellPositionCanBeNull = this.geographicMapCellPositionFactoryInterface.getInstance(this.geographicMapInterface, i_column, i_row, this.getColumns(), this.getRows(), width, height);
-            this.geographicMapCellPositionArray[i_row][i_column] = ((GeographicMapCellPosition) cellPositionCanBeNull);
+            cellPositionCanBeNull = this.@geographicMapCellPositionFactoryInterface.getInstance(this.@geographicMapInterface, i_column, i_row, this.getColumns(), this.getRows(), width, height);
+            this.@geographicMapCellPositionArray[i_row][i_column] = ((GeographicMapCellPosition) cellPositionCanBeNull);
             hashtable.put(cellPositionKey, cellPositionCanBeNull);
         }
         return ((GeographicMapCellPosition) cellPositionCanBeNull);

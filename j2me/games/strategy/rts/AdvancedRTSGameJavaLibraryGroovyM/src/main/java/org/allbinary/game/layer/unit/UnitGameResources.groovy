@@ -42,7 +42,7 @@ public class UnitGameResources extends BasicGameResources {
         BasicGameResources.stringBuffer.append(UnitGameResources.DESTROY);
         BasicGameResources.stringBuffer.append(string);
         BasicGameResources.stringBuffer.append(sizeString);
-        this.RESOURCE_DESTROY = BasicGameResources.stringBuffer.toString();
+        this.@RESOURCE_DESTROY = BasicGameResources.stringBuffer.toString();
         BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length());
         BasicGameResources.stringBuffer.append(UnitGameResources.ICON);
         BasicGameResources.stringBuffer.append(ROOT);

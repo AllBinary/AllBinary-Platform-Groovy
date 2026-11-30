@@ -30,7 +30,7 @@ public class RaceTrackGeographicMap extends BaseRaceTrackGeographicMap {
             stringBuffer.appendint(geographicMapCellPosition.getColumn());
             stringBuffer.append(' not in: ');
             stringBuffer.appendint(customMapArray[0].length);
-            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.@IS_VALID);
+            this.@logUtil.putF(stringBuffer.toString(), this, this.@commonStrings.@IS_VALID);
             if (geographicMapCellPosition.getColumn() == customMapArray[0].length) {
                 return true;
             } else {
@@ -42,7 +42,7 @@ public class RaceTrackGeographicMap extends BaseRaceTrackGeographicMap {
             stringBuffer.appendint(geographicMapCellPosition.getRow());
             stringBuffer.append(' not in: ');
             stringBuffer.appendint(customMapArray.length);
-            this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.@IS_VALID);
+            this.@logUtil.putF(stringBuffer.toString(), this, this.@commonStrings.@IS_VALID);
             if (geographicMapCellPosition.getRow() == customMapArray.length) {
                 return true;
             } else {

@@ -20,7 +20,7 @@ public class ResourceWaypointLayer extends WaypointLayer {
     @Override
     public SelectionHudPaintable createHudPaintable() {
         GeologicalResourceInfoHudPaintable rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton.getInstance();
-        rtsLayerHudPaintable.setBasicColorP(this.allBinaryGameLayerManagerP.getForegroundBasicColor());
+        rtsLayerHudPaintable.setBasicColorP(this.@allBinaryGameLayerManagerP.getForegroundBasicColor());
         rtsLayerHudPaintable.setRtsLayer(this);
         return rtsLayerHudPaintable;
     }

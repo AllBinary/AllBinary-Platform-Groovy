@@ -17,8 +17,8 @@ public class PositionWidget extends BasicHud {
 
     public PositionWidget(int position, int location, int direction, BasicColor basicColor) throws Exception {
         super(location, direction, 2, basicColor);
-        this.updateMaxHeight = 10;
-        this.updateMaxWidth = 40;
+        this.@updateMaxHeight = 10;
+        this.@updateMaxWidth = 40;
     }
 
     public int get() {

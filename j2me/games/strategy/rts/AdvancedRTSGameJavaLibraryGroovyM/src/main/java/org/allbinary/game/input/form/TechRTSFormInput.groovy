@@ -54,12 +54,12 @@ public class TechRTSFormInput extends RTSFormInput {
         final StringMaker stringMaker = new StringMaker();
         final TechnologyRTSInterfaceImageItem technologyRTSInterfaceImageItem = ((TechnologyRTSInterfaceImageItem) item);
         final RTSInterface rtsInterface = technologyRTSInterfaceImageItem.getRtsInterface();
-        this.logUtil.putF(stringMaker.append('isUpgradeable: ').appendboolean(rtsInterface.isUpgradeable()).toString(), this, commonStrings.@PROCESS);
+        this.@logUtil.putF(stringMaker.append('isUpgradeable: ').appendboolean(rtsInterface.isUpgradeable()).toString(), this, commonStrings.@PROCESS);
         if (rtsInterface.isUpgradeable()) {
             final int cost = rtsInterface.getUpgradeCost();
             final Capital capital = rtsPlayerLayerInterface.getCapital();
             stringMaker.delete(0, stringMaker.length());
-            this.logUtil.putF(stringMaker.appendint(cost).append('<=').appendint(capital.getTotalMoney()).toString(), this, commonStrings.@PROCESS);
+            this.@logUtil.putF(stringMaker.appendint(cost).append('<=').appendint(capital.getTotalMoney()).toString(), this, commonStrings.@PROCESS);
             if (cost <= capital.getTotalMoney()) {
                 rtsPlayerLayerInterface.add(BuildingSound.getInstance());
                 capital.removeMoney(cost);

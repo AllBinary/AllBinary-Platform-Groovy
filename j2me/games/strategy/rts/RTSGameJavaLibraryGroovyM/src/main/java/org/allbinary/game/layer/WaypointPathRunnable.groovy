@@ -18,16 +18,16 @@ public class WaypointPathRunnable extends WaypointPathRunnableBase {
     public void run() {
         try {
             //this.logUtil.putF("", this, "run");
-            this.pathFindingLayer.getWaypointRunnableLogHelper().start(this.pathFindingLayer);
-            final WaypointBehaviorBase waypointBehavior = this.pathFindingLayer.getWaypointBehavior();
-            final GeographicMapCellPosition geographicMapCellPosition = this.pathFindingLayer.getCurrentGeographicMapCellPosition();
+            this.@pathFindingLayer.getWaypointRunnableLogHelper().start(this.@pathFindingLayer);
+            final WaypointBehaviorBase waypointBehavior = this.@pathFindingLayer.getWaypointBehavior();
+            final GeographicMapCellPosition geographicMapCellPosition = this.@pathFindingLayer.getCurrentGeographicMapCellPosition();
             if (geographicMapCellPosition == null) {
                 throw new Exception('Should never be running here');
             }
-            waypointBehavior.setWaypointPathsList(this.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition));
-            this.pathFindingLayer.getWaypointRunnableLogHelper().end(this.pathFindingLayer);
+            waypointBehavior.setWaypointPathsList(this.@targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsListRunnable(geographicMapCellPosition));
+            this.@pathFindingLayer.getWaypointRunnableLogHelper().end(this.@pathFindingLayer);
             //this.actuallyRunning = false;
-            Thread.sleep(((long) 15) + (this.priorityP * 2));
+            Thread.sleep(((long) 15) + (this.@priorityP * 2));
         } catch (Exception e) {
             final CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.@EXCEPTION, this, commonStrings.@RUN, e);

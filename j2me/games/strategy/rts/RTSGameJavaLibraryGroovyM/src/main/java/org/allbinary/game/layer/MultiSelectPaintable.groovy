@@ -38,7 +38,7 @@ public class MultiSelectPaintable extends SelectionHudPaintable {
         super.updateMeasurement(graphics);
         final Font font = graphics.getFont();
         this.totalWidth = font.stringWidth(this.TOTAL);
-        this.textLine2Y = (this.y + font.getHeight());
+        this.textLine2Y = (this.@y + font.getHeight());
     }
 
     public void update(BasicArrayList list) {
@@ -71,11 +71,11 @@ public class MultiSelectPaintable extends SelectionHudPaintable {
     public void paint(Graphics graphics) {
         graphics.setColor(this.backgroundColor);
         //graphics.fillRect(this.getX(), y, this.getWidth(), this.getHeight());
-        graphics.drawRect(this.getX(), this.y, this.getWidth(), this.getHeight());
+        graphics.drawRect(this.getX(), this.@y, this.getWidth(), this.getHeight());
         graphics.setColor(this.getColor());
-        graphics.drawString(this.TOTAL, this.textX, this.y, 0);
-        graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil().getCurrentTotalDigits(), this.textX + this.totalWidth, this.y, 0);
-        graphics.drawString(this.rootNamesString, this.textX, this.textLine2Y, 0);
+        graphics.drawString(this.TOTAL, this.@textX, this.@y, 0);
+        graphics.drawChars(this.totalCharArray, 0, this.getPrimitiveLongUtil().getCurrentTotalDigits(), this.@textX + this.totalWidth, this.@y, 0);
+        graphics.drawString(this.rootNamesString, this.@textX, this.textLine2Y, 0);
     }
 
 }

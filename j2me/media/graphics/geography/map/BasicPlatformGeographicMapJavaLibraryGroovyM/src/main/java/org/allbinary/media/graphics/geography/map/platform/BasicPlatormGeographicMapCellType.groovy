@@ -30,7 +30,7 @@ public class BasicPlatormGeographicMapCellType {
         for (int index = 0; index < size; index++) {
             typeAsInteger = (((Integer) types.get(index)));
             type = typeAsInteger.intValue();
-            new GeographicMapCellType(type, 0);
+            final Object jUnusedN67309 = new GeographicMapCellType(type, 0);
             typeArray[index] = type;
         }
         this.types = typeArray;

@@ -8,7 +8,8 @@ import org.allbinary.game.identification.Group;
 @groovy.transform.CompileStatic
 public class CapitalEventHandlerFactory {
     //One for each Group
-    private static final CapitalEventHandler[] capitalEventHandlerArray = new CapitalEventHandler[10];
+    private static final CapitalEventHandler[] capitalEventHandlerArray;
+    static { capitalEventHandlerArray = new CapitalEventHandler[10] }
 
     static {
         for (int index = CapitalEventHandlerFactory.capitalEventHandlerArray.length - 1; index >= 0; index--) {

@@ -26,7 +26,7 @@ public class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArray
         //maxPaths = 0;
         if (maxConcurrentPaths != this.maxConcurrentPaths) {
             for (int index = maxConcurrentPaths; index >= this.maxConcurrentPaths; index--) {
-                this.list.add(new BasicArrayListS(maxPaths));
+                this.@list.add(new BasicArrayListS(maxPaths));
             }
             this.maxConcurrentPaths = maxConcurrentPaths;
         }
@@ -34,8 +34,8 @@ public class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArray
     }
 
     public BasicArrayList getPaths() {
-        if (this.list.size() > 0) {
-            return ((BasicArrayList) this.list.removeAt(0));
+        if (this.@list.size() > 0) {
+            return ((BasicArrayList) this.@list.removeAt(0));
         } else {
             return new BasicArrayListS(this.maxPaths);
         }
@@ -47,7 +47,7 @@ public class BasicGeographicMapExtractedPathsCacheFactory extends BaseBasicArray
             BasicGeographicMapExtractedPathCacheFactory.getInstance().release(((BasicArrayList) list.get(index)));
         }
         list.clear();
-        this.list.add(list);
+        this.@list.add(list);
     }
 
 }

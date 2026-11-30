@@ -17,6 +17,7 @@ import org.eclipse.swt.events.PaintListener;
 import org.eclipse.swt.graphics.Transform;
 import org.eclipse.swt.widgets.Display;
 import org.microemu.app.BareMain;
+import org.eclipse.swt.graphics.Image;
 
 @groovy.transform.CompileStatic
 public class ImageUtil {
@@ -46,15 +47,15 @@ public class ImageUtil {
         }
     }
 
-    public org.eclipse.swt.graphics.Image create(final int width, final int height) {
+    public Image create(final int width, final int height) {
         final Display display = BareMain.shell.getDisplay();
-        return new org.eclipse.swt.graphics.Image(display, width, height);
+        return new Image(display, width, height);
     }
 
-    public org.eclipse.swt.graphics.Image[] createBufferedImage(final org.eclipse.swt.graphics.Image[] bufferedImageArray, final int percent, final boolean scale) throws Exception {
+    public Image[] createBufferedImage(final Image[] bufferedImageArray, final int percent, final boolean scale) throws Exception {
         final int size = bufferedImageArray.length;
-        final org.eclipse.swt.graphics.Image[] scaledBufferedImageArray = new org.eclipse.swt.graphics.Image[size];
-        org.eclipse.swt.graphics.Image bufferedImage;
+        final Image[] scaledBufferedImageArray = new Image[size];
+        Image bufferedImage;
         ImageData imageData;
         for (int index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
@@ -66,39 +67,39 @@ public class ImageUtil {
         return scaledBufferedImageArray;
     }
 
-    public org.eclipse.swt.graphics.Image[] createBufferedImage2(final org.eclipse.swt.graphics.Image[] bufferedImageArray, final float percent, final boolean scale) throws Exception {
+    public Image[] createBufferedImage2(final Image[] bufferedImageArray, final float percent, final boolean scale) throws Exception {
         final int size = bufferedImageArray.length;
-        final org.eclipse.swt.graphics.Image[] scaledBufferedImageArray = new org.eclipse.swt.graphics.Image[size];
-        org.eclipse.swt.graphics.Image bufferedImage;
+        final Image[] scaledBufferedImageArray = new Image[size];
+        Image bufferedImage;
         ImageData imageData;
         for (int index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = bufferedImage.getImageData();
-            final int newWidth = ((int) (imageData.@width * percent));
-            final int newHeight = ((int) (imageData.@height * percent));
+            final int newWidth = ((int) (((float) (imageData.@width * percent))));
+            final int newHeight = ((int) (((float) (imageData.@height * percent))));
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
     }
 
-    public org.eclipse.swt.graphics.Image[] createBufferedImage3(final org.eclipse.swt.graphics.Image[] bufferedImageArray, final int width, final int height, final boolean scale) throws Exception {
+    public Image[] createBufferedImage3(final Image[] bufferedImageArray, final int width, final int height, final boolean scale) throws Exception {
         final int size = bufferedImageArray.length;
-        final org.eclipse.swt.graphics.Image[] scaledBufferedImageArray = new org.eclipse.swt.graphics.Image[size];
+        final Image[] scaledBufferedImageArray = new Image[size];
         for (int index = 0; index < size; index++) {
             scaledBufferedImageArray[index] = this.createBufferedImage5(bufferedImageArray[index], width, height, scale);
         }
         return scaledBufferedImageArray;
     }
 
-    public org.eclipse.swt.graphics.Image createBufferedImage4(final org.eclipse.swt.graphics.Image bufferedImage, final int newWidth, int newHeight) throws Exception {
+    public Image createBufferedImage4(final Image bufferedImage, final int newWidth, int newHeight) throws Exception {
         return this.createBufferedImage5(bufferedImage, newWidth, newHeight, true);
     }
 
-    public org.eclipse.swt.graphics.Image createBufferedImage5(final org.eclipse.swt.graphics.Image bufferedImage, final int newWidth, int newHeight, final boolean scale) throws Exception {
+    public Image createBufferedImage5(final Image bufferedImage, final int newWidth, int newHeight, final boolean scale) throws Exception {
         return this.createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false);
     }
 
-    public org.eclipse.swt.graphics.Image createBufferedImage6(final org.eclipse.swt.graphics.Image bufferedImage, final int newWidth, int newHeight, final boolean scale, final boolean allowTranslate) throws Exception {
+    public Image createBufferedImage6(final Image bufferedImage, final int newWidth, int newHeight, final boolean scale, final boolean allowTranslate) throws Exception {
         final ImageData imageData = bufferedImage.getImageData();
         final float width = imageData.@width;
         final float height = imageData.@height;
@@ -120,7 +121,7 @@ public class ImageUtil {
             dy = ((float) ((((float) (newHeight - height))) / 2));
             this.logUtil.putF(new StringMaker().append('Translate dx: ').appendfloat(dx).append(' dy: ').appendfloat(dy).toString(), this, this.CREATE_BUFFERED_IMAGE);
         }
-        final org.eclipse.swt.graphics.Image newBufferedImage = new org.eclipse.swt.graphics.Image(BareMain.shell.getDisplay(), newWidth, newHeight);
+        final Image newBufferedImage = new Image(BareMain.shell.getDisplay(), newWidth, newHeight);
         //bufferedImage.getImageData().scaledTo(newWidth, newHeight);
         final GC gc = new GC(newBufferedImage);
         final Transform affineTransform = new Transform(gc.getDevice());
@@ -135,7 +136,7 @@ public class ImageUtil {
         return newBufferedImage;
     }
 
-    public Canvas drawTransformedImage(final org.eclipse.swt.graphics.Image image, final Composite parent, final int dx, final int dy, final int width, final int height) {
+    public Canvas drawTransformedImage(final Image image, final Composite parent, final int dx, final int dy, final int width, final int height) {
         final Canvas imageCanvas = new Canvas(parent, SWT.NONE);
         imageCanvas.addPaintListener(new PaintListener() {
                 public void paintControl(PaintEvent event) {
@@ -151,7 +152,7 @@ public class ImageUtil {
         return imageCanvas;
     }
 
-    public String toString(org.eclipse.swt.graphics.Image bufferedImage) {
+    public String toString(Image bufferedImage) {
         final CommonLabels commonLabels = CommonLabels.getInstance();
         final StringMaker stringBuffer = new StringMaker();
         final ImageData imageData = bufferedImage.getImageData();

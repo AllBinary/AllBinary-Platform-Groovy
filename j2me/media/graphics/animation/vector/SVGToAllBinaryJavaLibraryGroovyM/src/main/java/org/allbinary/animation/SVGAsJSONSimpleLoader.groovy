@@ -122,7 +122,7 @@ public class SVGAsJSONSimpleLoader {
         final int cy = this.readInt(circle, KEY_CY);
         final int radius = this.readInt(circle, KEY_R);
         for (int index = 0; index <= CIRCLE_SEGMENTS; index++) {
-            final double angle = Math.divideExact((Math.PI * 2.0d * index), CIRCLE_SEGMENTS);
+            final double angle = (Math.PI * 2.0d * index) / CIRCLE_SEGMENTS;
             final int x = ((int) Math.round(cx + (Math.cos(angle) * radius)));
             final int y = ((int) Math.round(cy + (Math.sin(angle) * radius)));
             this.addPoint(pointVector, x, y);

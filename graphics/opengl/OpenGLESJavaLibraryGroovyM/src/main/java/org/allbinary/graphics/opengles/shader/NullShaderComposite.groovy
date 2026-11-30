@@ -24,7 +24,7 @@ public class NullShaderComposite extends ShaderComposite {
 
     public NullShaderComposite(final String requiresOpenGLVersion, final Shader[] shaderArray, final CompositeShaderUpdater compositeShaderUpdater, final ShaderInitializer shaderInitializer, final ModelViewProjection modelViewProjection, final OpenGLProcessor colorOpenGLProcessor, final OpenGLProcessor vertexOpenGLProcessor, final OpenGLProcessor disableProgramShaderOpenGLProcessor) {
         super(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor);
-        this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
+        this.@useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance();
     }
 
 }

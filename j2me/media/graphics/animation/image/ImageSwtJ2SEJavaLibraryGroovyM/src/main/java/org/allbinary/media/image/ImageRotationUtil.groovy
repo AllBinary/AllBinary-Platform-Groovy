@@ -31,8 +31,8 @@ public class ImageRotationUtil {
         Image originalImage2 = originalImage;
         if (this.features.isFeature(OpenGLFeatureFactory.getInstance().@OPENGL)) {
             if (image.getType() >= OpenGLESImage.TYPE) {
-                final OpenGLESImage openGLESImage = (((OpenGLESImage) image));
-                //originalImage2 = openGLESImage.openGLBitmap.getImage();
+                final OpenGLESImage openGLESImage = SwtOpenGLESImageBridge.getOpenGLESImage(image);
+                //originalImage2 = SwtOpenGLESImageBridge.getBitmapImage(openGLESImage);
                 openGLESImage.@openGLESImageProperties.@angle = totalAngle;
                 //                }
                 return;
