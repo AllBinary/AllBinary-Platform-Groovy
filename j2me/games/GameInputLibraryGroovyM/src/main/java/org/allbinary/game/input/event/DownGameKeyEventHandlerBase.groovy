@@ -52,7 +52,7 @@ public class DownGameKeyEventHandlerBase extends BasicEventHandler {
                 PlayerGameInput playerGameInput = ((PlayerGameInput) this.list.@objectArray[index]);
                 playerGameInput.onDownGameKeyEvent(((GameKeyEvent) eventObject));
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
             }
         }
         super.fireEvent(eventObject);
@@ -70,7 +70,7 @@ public class DownGameKeyEventHandlerBase extends BasicEventHandler {
 
     public String toString() {
         final StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append(super.toString());
+        stringBuffer.append(((String) java.lang.invoke.MethodHandles.lookup().findSpecial(DownGameKeyEventHandlerBase.class.getSuperclass(), 'toString', java.lang.invoke.MethodType.methodType(String.class), DownGameKeyEventHandlerBase.class).bindTo(this).invokeWithArguments()));
         stringBuffer.append(DownGameKeyEventHandlerBase.TOTAL_LISTENERS);
         stringBuffer.appendint(this.list.size());
         EventListenerInterface eventListenerInterface;
@@ -82,7 +82,7 @@ public class DownGameKeyEventHandlerBase extends BasicEventHandler {
                 stringBuffer.append(DownGameKeyEventHandlerBase.LISTENER_LABEL);
                 stringBuffer.append(eventListenerInterface.toString());
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@TOSTRING, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@TOSTRING, e);
             }
             index++;
         }

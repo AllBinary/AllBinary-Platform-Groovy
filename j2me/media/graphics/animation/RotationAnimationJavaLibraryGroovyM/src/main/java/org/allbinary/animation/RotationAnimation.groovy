@@ -23,8 +23,8 @@ public class RotationAnimation extends IndexedAnimation implements RotationAnima
 
     protected RotationAnimation(final AngleInfo angleInfo, final CircularIndexUtil circularIndexUtil, final AnimationBehavior animationBehavior) {
         super(animationBehavior);
-        this.angleInfo = angleInfo;
-        this.circularIndexUtil = circularIndexUtil;
+        this.@angleInfo = angleInfo;
+        this.@circularIndexUtil = circularIndexUtil;
     }
 
     public void nextRotationX() {
@@ -98,7 +98,7 @@ public class RotationAnimation extends IndexedAnimation implements RotationAnima
     }
 
     public String toString() {
-        return new StringMaker().append(super.toString()).append('circularIndexUtil: ').append(this.circularIndexUtil.toString()).append('angleInfo: ').append(this.angleInfo.toString()).toString();
+        return new StringMaker().append(((String) java.lang.invoke.MethodHandles.lookup().findSpecial(RotationAnimation.class.getSuperclass(), 'toString', java.lang.invoke.MethodType.methodType(String.class), RotationAnimation.class).bindTo(this).invokeWithArguments())).append('circularIndexUtil: ').append(this.circularIndexUtil.toString()).append('angleInfo: ').append(this.angleInfo.toString()).toString();
     }
 
 }

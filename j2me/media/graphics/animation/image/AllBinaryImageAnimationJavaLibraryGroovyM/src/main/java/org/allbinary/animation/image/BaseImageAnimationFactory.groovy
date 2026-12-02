@@ -34,12 +34,12 @@ public class BaseImageAnimationFactory implements AnimationInterfaceFactoryInter
     protected ScaleProperties scaleProperties = ScaleProperties.instance;
 
     public BaseImageAnimationFactory(final Image image, final int[] sequenceArray, final int width, final int height, final int dx, final int dy, final AnimationBehaviorFactory animationBehaviorFactory) throws Exception {
-        this.animationFactoryInitializationVisitor = new AnimationFactoryInitializationVisitor();
-        this.image = image;
+        this.@animationFactoryInitializationVisitor = new AnimationFactoryInitializationVisitor();
+        this.@image = image;
         this.animationFactoryInitializationVisitor.@width = width;
         this.animationFactoryInitializationVisitor.@height = height;
-        this.animationBehaviorFactory = animationBehaviorFactory;
-        this.sequenceArray = sequenceArray;
+        this.@animationBehaviorFactory = animationBehaviorFactory;
+        this.@sequenceArray = sequenceArray;
         this.animationFactoryInitializationVisitor.@dx = dx;
         this.animationFactoryInitializationVisitor.@dy = dy;
     }
@@ -61,7 +61,7 @@ public class BaseImageAnimationFactory implements AnimationInterfaceFactoryInter
 
     @Override
     public void setInitialScale(final ScaleProperties scaleProperties) {
-        this.scaleProperties = scaleProperties;
+        this.@scaleProperties = scaleProperties;
         //Temp hack
         if (this.scaleProperties.@shouldScale) {
             this.scaleProperties.@scaleWidth = ((int) (((float) (this.animationFactoryInitializationVisitor.@width * this.scaleProperties.@scaleX))));
@@ -84,7 +84,7 @@ public class BaseImageAnimationFactory implements AnimationInterfaceFactoryInter
         final CommonSeps commonSeps = CommonSeps.getInstance();
         final CommonLabels commonLabels = CommonLabels.getInstance();
         final StringMaker stringBuffer = new StringMaker();
-        stringBuffer.append(super.toString());
+        stringBuffer.append(((String) java.lang.invoke.MethodHandles.lookup().findSpecial(BaseImageAnimationFactory.class.getSuperclass(), 'toString', java.lang.invoke.MethodType.methodType(String.class), BaseImageAnimationFactory.class).bindTo(this).invokeWithArguments()));
         stringBuffer.append(commonLabels.@HEIGHT_LABEL);
         stringBuffer.appendint(this.image.getHeight());
         stringBuffer.append(commonSeps.@SPACE);

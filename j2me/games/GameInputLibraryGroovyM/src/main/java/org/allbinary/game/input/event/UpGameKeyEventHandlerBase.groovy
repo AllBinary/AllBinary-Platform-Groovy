@@ -50,7 +50,7 @@ public class UpGameKeyEventHandlerBase extends BasicEventHandler {
                 PlayerGameInput playerGameInput = ((PlayerGameInput) this.list.@objectArray[index]);
                 playerGameInput.onUpGameKeyEvent(((GameKeyEvent) eventObject));
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, EventStrings.getInstance().@FIRE_EVENT, e);
             }
         }
         super.fireEvent(eventObject);
@@ -69,7 +69,7 @@ public class UpGameKeyEventHandlerBase extends BasicEventHandler {
     public String toString() {
         final StringMaker stringBuffer = new StringMaker();
         final int size = this.list.size();
-        stringBuffer.append(super.toString());
+        stringBuffer.append(((String) java.lang.invoke.MethodHandles.lookup().findSpecial(UpGameKeyEventHandlerBase.class.getSuperclass(), 'toString', java.lang.invoke.MethodType.methodType(String.class), UpGameKeyEventHandlerBase.class).bindTo(this).invokeWithArguments()));
         stringBuffer.append(UpGameKeyEventHandlerBase.TOTAL_LISTENERS);
         stringBuffer.appendint(size);
         for (int index = 0; index < size; index++) {
@@ -78,7 +78,7 @@ public class UpGameKeyEventHandlerBase extends BasicEventHandler {
                 stringBuffer.append(UpGameKeyEventHandlerBase.LISTENER_LABEL);
                 stringBuffer.append(eventListenerInterface.toString());
             } catch (Exception e) {
-                this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@TOSTRING, e);
+                this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@TOSTRING, e);
             }
         }
         return stringBuffer.toString();

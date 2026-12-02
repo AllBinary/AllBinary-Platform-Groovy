@@ -46,7 +46,7 @@ public class CommandFormInputProcessor extends BasicMenuInputProcessor {
 
     public CommandFormInputProcessor(final BasicArrayList gameKeyEventList, final int playerInputId, final MyCanvas gameCanvas, final ScrollSelectionForm form) {
         super(gameKeyEventList, playerInputId, gameCanvas);
-        this.form = form;
+        this.@form = form;
     }
 
     public int processInput(final int key) throws Exception {
@@ -71,7 +71,7 @@ public class CommandFormInputProcessor extends BasicMenuInputProcessor {
         final CommandCurrentSelectionForm commandCurrentSelectionForm = ((CommandCurrentSelectionForm) this.form);
         final Command command = commandCurrentSelectionForm.getSelectedCommand();
         //"Command: "
-        this.logUtil.putF(command.toString(), this, this.PROCESS_COMMAND);
+        this.@logUtil.putF(command.toString(), this, this.PROCESS_COMMAND);
         final Features features = Features.getInstance();
         final OpenGLFeatureFactory openGLFeatureFactory = OpenGLFeatureFactory.getInstance();
         if (SWTUtil.isSWT && features.isFeature(openGLFeatureFactory.@OPENGL) && command !== GameCommandsFactory.getInstance().@EXIT_COMMAND) {
@@ -113,7 +113,7 @@ public class CommandFormInputProcessor extends BasicMenuInputProcessor {
                 return -1;
             }
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.gameInputStrings.@PROCESS_INPUT, e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@gameInputStrings.@PROCESS_INPUT, e);
             return -1;
         }
     }
@@ -121,12 +121,12 @@ public class CommandFormInputProcessor extends BasicMenuInputProcessor {
     // AllBinaryLayerManager layerManager
     public int processMotionInputs() throws Exception {
         //PreLogUtil.put(commonStrings.START, this, "processMotionInputs");
-        final int lastIndex = this.motionGestureEventList.size() - 1;
+        final int lastIndex = this.@motionGestureEventList.size() - 1;
         if (lastIndex >= 0) {
-            final MotionGestureEvent motionGestureEvent = ((MotionGestureEvent) this.motionGestureEventList.@objectArray[lastIndex]);
+            final MotionGestureEvent motionGestureEvent = ((MotionGestureEvent) this.@motionGestureEventList.@objectArray[lastIndex]);
             this.processMotionInput(motionGestureEvent);
         }
-        this.motionGestureEventList.clear();
+        this.@motionGestureEventList.clear();
         return lastIndex;
     }
 
@@ -154,24 +154,24 @@ public class CommandFormInputProcessor extends BasicMenuInputProcessor {
             // this.logUtil.putF("No Double Press Time: ").append(this.doubleClickTimeHelper.getElapsed(), this, gameInputStrings.PROCESS_MOTION_INPUT);
             if (this.hasPressed) {
                 if (!this.doubleClickTimeHelper.isTimeTNT()) {
-                    this.logUtil.putF('Double Press', this, this.gameInputStrings.@PROCESS_MOTION_INPUT);
+                    this.@logUtil.putF('Double Press', this, this.@gameInputStrings.@PROCESS_MOTION_INPUT);
                     this.processCommand();
                 }
                 this.doubleClickTimeHelper.@delay = this.DOUBLE_CLICK_DELAY;
                 this.doubleClickTimeHelper.setStartTimeTNT();
             }
-            this.hasPressed = false;
+            this.@hasPressed = false;
         } else if (motionGestureInput === touchMotionGestureFactory.@PRESSED) {
             // Can't be a double click/press if dragging or other
             this.doubleClickTimeHelper.@delay = 0;
-            this.hasPressed = true;
+            this.@hasPressed = true;
         }
     }
 
     private final String NAME_LABEL = ' ScrollSelectionForm: ';
 
     public String toString() {
-        return new StringMaker().append(super.toString()).append(this.NAME_LABEL).append(this.form.toString()).toString();
+        return new StringMaker().append(((String) java.lang.invoke.MethodHandles.lookup().findSpecial(CommandFormInputProcessor.class.getSuperclass(), 'toString', java.lang.invoke.MethodType.methodType(String.class), CommandFormInputProcessor.class).bindTo(this).invokeWithArguments())).append(this.NAME_LABEL).append(this.form.toString()).toString();
     }
 
 }

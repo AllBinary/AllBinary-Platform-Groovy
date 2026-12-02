@@ -15,8 +15,8 @@ public class GameInputProcessorComposite extends PlayerGameInput {
 
     public GameInputProcessorComposite(String name, GameInputProcessorInterface gameInputProcessorInterface) {
         super(new BasicArrayListD(), new BasicArrayListD(), -1);
-        this.name = name;
-        this.gameInputProcessorInterface = gameInputProcessorInterface;
+        this.@name = name;
+        this.@gameInputProcessorInterface = gameInputProcessorInterface;
     }
 
     @Override
@@ -25,14 +25,14 @@ public class GameInputProcessorComposite extends PlayerGameInput {
             BasicArrayList list = this.getGameKeyEventList();
             this.gameInputProcessorInterface.onInput(list);
         } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.@EXCEPTION, this, this.commonStrings.@UPDATE, e);
+            this.@logUtil.put(this.@commonStrings.@EXCEPTION, this, this.@commonStrings.@UPDATE, e);
         }
     }
 
     private final String NAME_LABEL = ' GameInputProcessorInterface: ';
 
     public String toString() {
-        return new StringMaker().append(super.toString()).append(this.NAME_LABEL).append(this.name).toString();
+        return new StringMaker().append(((String) java.lang.invoke.MethodHandles.lookup().findSpecial(GameInputProcessorComposite.class.getSuperclass(), 'toString', java.lang.invoke.MethodType.methodType(String.class), GameInputProcessorComposite.class).bindTo(this).invokeWithArguments())).append(this.NAME_LABEL).append(this.name).toString();
     }
 
 }

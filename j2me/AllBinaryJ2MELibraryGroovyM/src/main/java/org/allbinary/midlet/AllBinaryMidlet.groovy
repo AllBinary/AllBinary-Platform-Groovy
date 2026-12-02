@@ -64,7 +64,7 @@ public class AllBinaryMidlet extends MIDlet implements CommandListener {
         if (newDisplay !== NullCanvas.NULL_CANVAS) {
             title = newDisplay.getTitle();
             //            {
-            this.logUtil.putF(new StringMaker().append(this.SETTING_).append(title).append(this._DISPLAY_).append(StringUtil.getInstance().toString(newDisplay)).toString(), this, this.SET_DISPLAY);
+            this.logUtil.putF(new StringMaker().append(this.SETTING_).append((title == null ? '' : title)).append(this._DISPLAY_).append(StringUtil.getInstance().toString(newDisplay)).toString(), this, this.SET_DISPLAY);
         }
         final Display display = this.getDisplay();
         display.setCurrent(newDisplay);
@@ -79,7 +79,7 @@ public class AllBinaryMidlet extends MIDlet implements CommandListener {
     }
 
     public void setDestroyed(boolean destroyed) {
-        this.midletDestroyed = destroyed;
+        this.@midletDestroyed = destroyed;
     }
 
     public boolean isDestroyed() {
@@ -113,7 +113,7 @@ public class AllBinaryMidlet extends MIDlet implements CommandListener {
 
     public void setStartStateHashtable(final ABHashtable<Object, Object> hashtable) throws Exception {
         this.logUtil.putF(new StringMaker().append(CommonLabels.getInstance().@START_LABEL).append(StringUtil.getInstance().toString(hashtable)).toString(), this, 'setStartStateHashtable');
-        this.hashtable = hashtable;
+        this.@hashtable = hashtable;
     }
 
     public ABHashtable<Object, Object> getStartStateHashtable() throws Exception {
